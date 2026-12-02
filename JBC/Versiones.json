@@ -1,0 +1,21 @@
+{
+  "arduino": "R021",
+  "fecha_firmware": "01.12.2026",
+  "sha256": {
+    "ConsoleEvents.h": "0234f8634be13332159794e31225630a54758b8810358e0ca2978546fb2851fb",
+    "ConsoleLine.h": "b74f68f3083c0cf2dbe8977b9c51c2b51a203281b61bcf6bdd8311fec9f81963",
+    "ConsoleUI.h": "0ad5fa6e86361e4b62e76f1df5aa90c217cbfaef16973b1512d74c69344a0dae",
+    "FaeIntake.h": "336c2bd5f6ac200bf5429e901ab625223b873a7edeeef2e43e360255d9e51c26",
+    "FirmwareInfo.h": "2a0cc691f7932a2041ef787362aeba088927d5ca1875b735cd03790e33bdfab4",
+    "JBC.ino": "ad3187b85c362ab1908e8c13c98a3da40a818f3a77159ca5932bc6284490cff3",
+    "JbcAddresses.h": "157bd67e1831b1192b608e45a354e04efdc25c8c9e437ff09e7c65adcbccf307",
+    "JbcUartDiag.cpp": "653fee1e315a17928bc12575928296de6ef89909e1fd9fe1a6e2d00d447a2eee",
+    "JbcUartDiag.h": "541a8a4cf35d38ffc034403a8731db2bad13bea107e050413313e9e6c15685e3",
+    "LocalControl.h": "ab1414f17c90aaa3650afafb9d5627b7b685bdf878625d5f12e522358cdaa7e1",
+    "TriggerTrace.h": "59e65d095cc59f9eb1c914932c37996e30cdbaee2207f0aa1f38ec220213329d",
+    "UsageCounters.h": "9f73128e8f94c52656a46d64172224180f72129f6532b7ac1c314c3df1c893a5",
+    "VacuumConfig.h": "2f6da9df2fb313388048be65cb9f23d769f410767e4cdf15733e15934dd42008",
+    "VacuumSensor.h": "f76a32dec227ba992c804764a56004849665a7da6f14b798e241b18256b4439b",
+    "VERSIONADO.txt": "dcfcf435d9a7f10ed87cb311781b5f6b6eb4a813236035724517e142464c557c"
+  }
+}

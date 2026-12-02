@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: MIT OR GPL-2.0-only
 /*
+ * Proyecto experimental basado en el codigo original de IceCube20.
+ * Autor original / Base: by IceCube20.
+ * Adaptaciones del emulador: UpPic.
+ * Se proporciona sin garantias; puede contener errores y no esta validado
+ * para uso critico. El usuario debe verificar montaje y funcionamiento
+ * antes de utilizarlo y asume los riesgos de su uso.
+ * Se conservan las licencias y atribuciones del codigo original.
+ *
  * JBC MSE + FAE - Mega 2560 - version limpia y comentada (17/11/2026).
  * Base: Prueba_Identidad_FAE. FAE solo trabajo, sin pulsadores de prueba.
  *
@@ -38,7 +46,7 @@ static ConsoleEvents console_events;
 static TriggerTrace trigger_trace;
 
 // Revision del emulador: independiente de las identidades del protocolo JBC.
-#define EMULATOR_VERSION "R020"
+#define EMULATOR_VERSION "R021"
 #include "FirmwareInfo.h"
 #include <string.h>
 #include <stddef.h>
@@ -3287,6 +3295,12 @@ static void console_boot_header() {
   Serial.println(F("\r\n============================================================"));
   Serial.println(F("[BOOT] JBC MSE + FAE | Arduino Mega 2560"));
   Serial.println(F("[VERSION] Arduino " EMULATOR_VERSION));
+  Serial.println(F("\r\n--- AUTOR / BUILD ---"));
+  Serial.println(F("[BASE] Codigo original: by IceCube20"));
+  Serial.println(F("[BUILD] Adaptaciones del emulador: UpPic | proyecto experimental"));
+  Serial.println(F("[AVISO] Software sin garantias; puede contener errores."));
+  Serial.println(F("[AVISO] Verifique montaje y funcionamiento; uso bajo su responsabilidad."));
+  Serial.println(F("[AVISO] No validado para uso critico. Licencias originales conservadas."));
 
   Serial.println(F("\r\n--- COMUNICACION ---"));
   Serial.println(F("[USB] Consola: 115200 baudios"));
