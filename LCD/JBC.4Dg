@@ -1,5 +1,5 @@
 #platform "Gen4-uLCD-35DCT-CLB"
-// Revision LCD: R051. Ver VERSIONADO.txt antes de preparar otra entrega.
+// Revision LCD: R052. Ver VERSIONADO.txt antes de preparar otra entrega.
 // JBC MSE + FAE - LCD Diablo16 / gen4-uLCD-35DCT-CLB.
 // Base probada: MSE_Tiempo_Gatillo (18/11/2026). Limpieza sin redisenar la interfaz.
 // Companero Arduino: JBC_MSE_Gatillo; UART del LCD COM0, 115200 baudios.
@@ -2787,7 +2787,7 @@ func InformationDraw()
     gfx_BGcolour(M_BG);gfx_Cls();
     MenuThemeHeader("INFORMACION","Versiones y fecha de firmware","");
     MenuCard(51,"LCD:");
-    MenuText(250,60,M_ACCENT,M_CARD);print("R051");
+    MenuText(250,60,M_ACCENT,M_CARD);print("R052");
     MenuCard(86,"Arduino:");
     MenuText(250,95,M_ACCENT,M_CARD);
     if (sys_GetTimer(TIMER7) > 0)
@@ -2947,7 +2947,7 @@ endfunc
 
 // Select by confirmed module mode. Both resources are native Workshop images.
 func PumpIconResource()
-    if (pumpModeLive == 1) return iSmartGauge1;
+    if (pumpModeLive == 1) return iSmartGauge2;
     return iSmartKnob1;
 endfunc
 
@@ -2960,7 +2960,7 @@ func PumpIconDraw(var force)
     if ((frame < 0) || (frame >= frames)) frame := 0;
     if ((force) || (pumpIconOldMode != pumpModeLive) || (pumpIconOldFrame != frame))
         if ((force) || (pumpIconOldMode != pumpModeLive) || (pumpModeLive == 1))
-            RpmHideResource(iSmartKnob1);RpmHideResource(iSmartGauge1);
+            RpmHideResource(iSmartKnob1);RpmHideResource(iSmartGauge2);
         endif
         ResourceFrame(resource,frame);
         pumpIconOldMode := pumpModeLive;pumpIconOldFrame := frame;

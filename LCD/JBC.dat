@@ -19,7 +19,7 @@
 "Leddigits3" 8000 0030 78 5C
 "iLeddigits3" 9400 0030 78 5C
 "Gauge3" D800 0030 D0 5C
-"SmartGauge1" 6C00 003D 16C 20
+"SmartGauge2" 6C00 003D 16C 20
 "image_rpm" BC00 003D 174 A8
 "logo" 6600 004A 9C 20
 "name" 2C00 004B 84 D4

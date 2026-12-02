@@ -1,4 +1,4 @@
-// File generated 02/12/2026 23:14:27
+// File generated 02/12/2026 23:19:54
 // Warning! This is a generated file, any manual changes will be
 // lost during the next generation.
 
@@ -26,7 +26,7 @@
     iLeddigits3     // offset 0x308000
     iiLeddigits3    // offset 0x309400
     iGauge3         // offset 0x30D800
-    iSmartGauge1    // offset 0x3D6C00
+    iSmartGauge2    // offset 0x3D6C00
     iimage_rpm      // offset 0x3DBC00
     ilogo           // offset 0x4A6600
     iname           // offset 0x4B2C00
