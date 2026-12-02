@@ -1,0 +1,67 @@
+{
+  "fuente": "https://docs.arduino.cc/static/00ab83283ad8f7aae17832d0fe1b1d51/A000067-cad-files.zip",
+  "archivo": "MEGA2560_Rev3e.brd",
+  "transformacion": "X_caja=77+y_Eagle; Y_caja=183.4-x_Eagle",
+  "pcb_inferior_z": 11,
+  "espesor_pcb_propuesto": 1.6,
+  "agujeros_eagle": [
+    {
+      "x": 96.52,
+      "y": 2.54,
+      "diametro": 3.2
+    },
+    {
+      "x": 15.24,
+      "y": 50.8,
+      "diametro": 3.2
+    },
+    {
+      "x": 90.17,
+      "y": 50.8,
+      "diametro": 3.2
+    },
+    {
+      "x": 13.97,
+      "y": 2.54,
+      "diametro": 3.2
+    },
+    {
+      "x": 66.04,
+      "y": 35.56,
+      "diametro": 3.2
+    },
+    {
+      "x": 66.04,
+      "y": 7.62,
+      "diametro": 3.2
+    }
+  ],
+  "agujeros_caja": [
+    [
+      79.54,
+      86.88000000000001
+    ],
+    [
+      127.8,
+      168.16
+    ],
+    [
+      127.8,
+      93.23
+    ],
+    [
+      79.54,
+      169.43
+    ],
+    [
+      112.56,
+      117.36
+    ],
+    [
+      84.62,
+      117.36
+    ]
+  ],
+  "USB_centro_X": 115.1,
+  "USB_frente_Y": 189.74
+}

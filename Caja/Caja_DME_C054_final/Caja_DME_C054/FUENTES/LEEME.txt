@@ -1,0 +1,1 @@
+Python3.12: manifold3d3.5.5, trimesh5.2.1, numpy2.5.5 y Pillow. Bibliotecas no incluidas. Desde proyecto ejecutar work/entrega_c054.py. Los STL previos de C051 y panelesC053 se necesitan para conservar copias exactas; incluirlos desde los paquetes originales en outputs/ al reproducir.
