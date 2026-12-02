@@ -46,7 +46,7 @@ static ConsoleEvents console_events;
 static TriggerTrace trigger_trace;
 
 // Revision del emulador: independiente de las identidades del protocolo JBC.
-#define EMULATOR_VERSION "R022"
+#define EMULATOR_VERSION "R023"
 #include "FirmwareInfo.h"
 #include <string.h>
 #include <stddef.h>
@@ -394,6 +394,8 @@ static inline void relay_hw_write(uint8_t pin, uint8_t active_low, bool on) {
 // Estado logico separado del nivel instantaneo de OC4B.
 #include "LocalControl.h"
 static LocalControl local_control;
+#include "ModuleReconnect.h"
+static ModuleReconnect module_reconnect;
 static bool g_pump_requested=false;
 static bool g_pump_on=false;
 static uint8_t g_pump_power=100,g_pump_applied=255;
@@ -401,8 +403,10 @@ static uint32_t g_pump_started=0;
 static void pump_pwm_write(uint8_t percent);
 static void pump_task();
 static void relay_set(bool on) {
+  if(module_reconnect.blocksOutput())on=false;
   g_pump_requested=on;
   on=on || (local_control.mask&1);
+  if(module_reconnect.blocksOutput())on=false;
   if(g_pump_on==on)return;
   g_pump_on=on;
   if(on)g_pump_started=millis();
@@ -958,6 +962,7 @@ static void send_p02(const uint8_t *payload, uint8_t n) {
   if (!payload || n < 5 || n > P02_MAX_PAY)
     return;
 
+  if(module_reconnect.silent() && payload[0]==ADDR_MSE)return;
   uint8_t bcc = bcc_calc_xor(payload, n);
   static uint8_t txBuf[128];
   uint8_t o = 0;
@@ -1939,6 +1944,12 @@ static void handle_frame(const uint8_t *f, uint8_t n) {
   // Solo se asigna un destino nuevo mediante HS explicito y validado.
   // Firmware/consultas normales pueden confirmar slots conocidos, nunca crear otros.
   if (n < 5 || n != (uint8_t)(5 + len_field)) return;
+  // Silence only the suction role. Preserve known FAE traffic and global BASE.
+  if(module_reconnect.silent() && dst!=fae.addr) {
+    ModuleReconnect::count(module_reconnect.ignored);return;
+  }
+  if(module_reconnect.phase!=ModuleReconnect::NORMAL && dst==fae.addr)
+    ModuleReconnect::count(module_reconnect.faeFrames);
   const bool hs = fid == FID_HS && ctrl == M_HS && src == 0x12 &&
                   len_field == 1 && data && data[0] == dst && src != dst;
   uint8_t mod = MOD_NONE;
@@ -1960,11 +1971,13 @@ static void handle_frame(const uint8_t *f, uint8_t n) {
   if (fid == FID_HS) {
     // Broadcast conserva la respuesta MSE existente, sin adoptar direccion.
     if (dst == ADDR_MASTER && ctrl == M_HS) mod = MOD_MSE;
+    if(mod==MOD_MSE)module_reconnect.observe(ctrl,true);
     if (mod != MOD_NONE) send_hs_ack_p02(mod, reply_to);
     return;
   }
   mod = module_for_dst(dst);
   if (mod == MOD_NONE) return;
+  if(mod==MOD_MSE)module_reconnect.observe(ctrl,false);
   if (mod == MOD_MSE) g_mse_last_rx_ms = millis();
   else g_fae_last_rx_ms = millis();
   if(src == ADDR_MASTER) jbc_addresses.observe(dst, ctrl, len_field, data);
@@ -2014,6 +2027,9 @@ static void handle_frame(const uint8_t *f, uint8_t n) {
     case CTRL_TRIGGER: {
       const uint8_t trace_before=g_trg_state;
       uint8_t v = (len_field >= 1 && data != nullptr) ? data[0] : 0xFF;
+      if(!module_reconnect.trigger(v)) {
+        mod_send_ack(MOD_MSE,reply_to,fid);return;
+      }
       trigger_seen=true;trigger_last_ms=millis();trigger_last_len=len_field;
       trigger_last_v=v;
       trigger_last_second=(len_field>=2 && data!=nullptr)?data[1]:255;
@@ -2688,6 +2704,7 @@ static void lcd_cfg_reply(uint8_t type, uint8_t seq, uint8_t status) {
 static void lcd_cfg_command(const uint8_t *p) {
   if(p[2]==9) {
     if(local_control.accept(p,millis())) {
+      if(module_reconnect.blocksOutput())local_control.clear(1);
       relay_set(g_pump_requested);fae_task();counters_sync();
     }
     return;
@@ -2750,6 +2767,10 @@ static void lcd_cfg_command(const uint8_t *p) {
     const uint8_t power=powerExtension?p[4]:g_pump_power;
     if(power<50 || power>100 || power%5){lcd_cfg_reply(4,p[3],1);return;}
     // No cambiar el actuador fisico durante aspiracion, purga o salida forzada.
+    if(module_reconnect.blocksOutput() &&
+       ((modeExtension && incomingMode!=g_suction_mode) || power!=g_pump_power)) {
+      lcd_cfg_reply(4,p[3],3);return;
+    }
     if(((modeExtension && incomingMode!=g_suction_mode) || power!=g_pump_power) &&
        (g_trg_state!=TRG_IDLE || g_suction_on ||
         g_pump_on)) {
@@ -2937,8 +2958,65 @@ static void trigger_diag_task() {
   Serial.write((const uint8_t*)line,n);++trigger_report_line;
 }
 
+// Temporary redetection trial. Uses the selected and already saved mode.
+static void reconnect_task() {
+  if(module_reconnect.tick(millis())) {
+    g_suction_identity_mode=module_reconnect.target;
+    g_mse_last_rx_ms=0;
+    jbc_addresses.claimed &= (uint8_t)~1;
+    jbc_addresses.confirmed &= (uint8_t)~1;
+  }
+  if(module_reconnect.blocksOutput()) {
+    local_control.clear(1);g_trg_state=TRG_IDLE;g_suction_on=false;
+    g_relay_off_deadline=0;relay_set(false);
+  }
+}
+static bool reconnect_command(const char *cmd) {
+  if(strcmp(cmd,"reconectar") && strncmp(cmd,"reconectar ",11))return false;
+  if(!strcmp(cmd,"reconectar estado")){module_reconnect.reportLine=0;return true;}
+  unsigned seconds=10;
+  if(cmd[10]) {
+    const char *q=cmd+11;seconds=0;
+    if(!*q){ui_help=PSTR("[RED] Uso: reconectar 5..60 | reconectar estado\r\n");return true;}
+    while(*q) {
+      if(*q<'0' || *q>'9' || seconds>60){seconds=0;break;}
+      seconds=seconds*10+(*q++-'0');
+    }
+  }
+  if(seconds<5 || seconds>60){ui_help=PSTR("[RED] Uso: reconectar 5..60 | reconectar estado\r\n");return true;}
+  if(module_reconnect.silent() || g_trg_state!=TRG_IDLE || g_suction_on ||
+     g_pump_on || g_pump_requested || (local_control.mask&1) ||
+     cfg_dirty || cfg_writing || !cfg_write_ok || lcd_save_pending || cfg.suctionMode!=g_suction_mode) {
+    ui_help=PSTR("[RED] Ocupado: parar succion y guardar el modo primero.\r\n");return true;
+  }
+  module_reconnect.start(millis(),(uint8_t)seconds,g_suction_mode);
+  local_control.clear(1);g_mse_last_rx_ms=0;
+  jbc_addresses.claimed &= (uint8_t)~1;
+  jbc_addresses.confirmed &= (uint8_t)~1;
+  relay_set(false);
+  return true;
+}
+// Short deferred lines: no printing from RX and no Serial blocking waits.
+static void reconnect_report_task() {
+  if(module_reconnect.reportLine>=3 || ui_busy())return;
+  char line[64];int n;
+  if(module_reconnect.reportLine==0)
+    n=snprintf_P(line,sizeof(line),PSTR("[RED] fase=%u modo=%u identidad=%u\r\n"),
+      module_reconnect.phase,g_suction_mode,g_suction_identity_mode);
+  else if(module_reconnect.reportLine==1)
+    n=snprintf_P(line,sizeof(line),PSTR("[RED] ignoradas=%u HS=%u FW=%u ID=%u ONbloq=%u\r\n"),
+      module_reconnect.ignored,module_reconnect.hs,module_reconnect.fw,
+      module_reconnect.id,module_reconnect.blockedOn);
+  else
+    n=snprintf_P(line,sizeof(line),PSTR("[RED] FAE=%u; fases 1:silencio 2:ID 3:OFF 4:listo\r\n"),module_reconnect.faeFrames);
+  if(n<=0 || n>=(int)sizeof(line)){++module_reconnect.reportLine;return;}
+  if(Serial.availableForWrite()<n)return;
+  Serial.write((const uint8_t*)line,n);++module_reconnect.reportLine;
+}
+
 // Despacha comandos de consola. Los comandos existentes conservan sus efectos.
 static void cli_exec(const char *cmd) {
+  if(reconnect_command(cmd))return;
   if (!strcmp(cmd, "vacdiag")) { vac_diag_pending = true; return; }
   if (!strcmp(cmd, "gatillodiag")) { trigger_diag_request(); return; }
   if (!strcmp(cmd, "uart")) { jbc_diag_request(); return; }
@@ -3351,6 +3429,7 @@ static void console_boot_header() {
   Serial.println(F("[IDENTIDAD] El tipo guardado se anuncia en bus tras reiniciar Arduino"));
   Serial.println(F("\r\n--- CONSOLA ---"));
   Serial.println(F("[CLI] menu / help / status / addr show"));
+  Serial.println(F("[PRUEBA] reconectar 5..60 / reconectar estado (MSE-MVE)"));
   Serial.println(F("[DIAG] uart / gatillodiag / vacdiag / stress start 10"));
   Serial.println(F("[DIAG] Fallo gatillo: captura automatica PRE + POST 1 segundo"));
   Serial.println(F("============================================================"));
@@ -3402,6 +3481,7 @@ void setup() {
 
 // Prioridad: RX JBC, actuadores, LCD, consola, EEPROM y diagnosticos diferidos.
 void loop() {
+  reconnect_task();
 
   if (g_base_state != BASE_P02_ACTIVE)
     poll_rx_base();
@@ -3452,6 +3532,7 @@ void loop() {
   console_events_task();
   trigger_capture_task();
   vacuum_diag_task();
+  reconnect_report_task();
 
 #if DBG_SHOW_ERR
   ui_task(rx_diag_pending || usage_console_line != 255);

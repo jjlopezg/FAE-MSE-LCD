@@ -1,5 +1,5 @@
 #platform "Gen4-uLCD-35DCT-CLB"
-// Revision LCD: L054. Ver VERSIONADO.txt antes de preparar otra entrega.
+// Revision LCD: L055. Ver VERSIONADO.txt antes de preparar otra entrega.
 // EMU MSE + FAE - LCD Diablo16 / gen4-uLCD-35DCT-CLB.
 // Base probada: MSE_Tiempo_Gatillo (18/11/2026). Limpieza sin redisenar la interfaz.
 // Companero Arduino: EMU; UART del LCD COM0, 115200 baudios.
@@ -27,7 +27,7 @@
 #MODE RUNFLASH
 #inherit "4DGL_16bitColours.fnc"
 #inherit "VisualConst.inc"
-#inherit "JBCConst.inc"
+#inherit "LCDConst.inc"
 
 // Programas locales confirmados: conservar la correspondencia con Arduino.
 // Tema de menus; no altera los graficos del formulario principal.
@@ -2099,7 +2099,7 @@ func Formhome()
     // Firma conservada; sin revision en la presentacion.
     LogoVersionDraw();
 
-    img_Show(hndl,imodule) ;
+    // Both presentation lines are drawn by LogoNameDraw with one style.
 
 endfunc
 
@@ -2787,7 +2787,7 @@ func InformationDraw()
     gfx_BGcolour(M_BG);gfx_Cls();
     MenuThemeHeader("INFORMACION","Versiones y fecha de firmware","");
     MenuCard(51,"LCD:");
-    MenuText(250,60,M_ACCENT,M_CARD);print("L054");
+    MenuText(250,60,M_ACCENT,M_CARD);print("L055");
     MenuCard(86,"Arduino:");
     MenuText(250,95,M_ACCENT,M_CARD);
     if (sys_GetTimer(TIMER7) > 0)
@@ -2970,15 +2970,19 @@ endfunc
 
 // Presentation has no brand reference; project resource names stay compatible.
 func LogoNameDraw()
-    var px,py,width,height,x;
-    px := img_GetWord(hndl,iname,IMAGE_XPOS);
-    py := img_GetWord(hndl,iname,IMAGE_YPOS);
-    width := img_GetWord(hndl,iname,IMAGE_WIDTH);
-    height := img_GetWord(hndl,iname,IMAGE_HEIGHT);
-    gfx_RectangleFilled(px,py,px+width-1,py+height-1,WHITE);
-    SettingsText(0,0,BLUE,WHITE);
-    txt_Set(FONT_ID,FONT_3);
-    x := px+(width-strwidth("Module Emulator"))/2;
-    gfx_MoveTo(x,py);print("Module Emulator");
-    SettingsText(0,0,BLACK,WHITE);
+    LogoLineDraw(iname,"Modulo Emulador");
+    LogoLineDraw(imodule,"FAE-MSE-MVE");
 endfunc
+
+// Same blue, 12x16 font and bold setting for both presentation lines.
+func LogoLineDraw(var resource,var label)
+    var py,height,x;
+    py := img_GetWord(hndl,resource,IMAGE_YPOS);
+    height := img_GetWord(hndl,resource,IMAGE_HEIGHT);
+    TextStyle(FONT_4,BLUE,WHITE);txt_Bold(1);
+    gfx_RectangleFilled(16,py,463,py+height-1,WHITE);
+    x := (480-strwidth(label))/2;
+    gfx_MoveTo(x,py+(height-charheight('0'))/2);print([STR] label);
+    txt_Bold(0);SettingsText(0,0,BLACK,WHITE);
+endfunc
+

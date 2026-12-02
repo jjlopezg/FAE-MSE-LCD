@@ -7,3 +7,5 @@ Compilaciones AVR y 4DGL correctas; sin carga hardware.
 Entregas anteriores conservadas en el historial Git.
 
 LCD R053 se renombra L053 por peticion del usuario; siguientes Arduino R023 / LCD L054.
+
+03/12/2026: Arduino R023 prueba reconectar 5..60 (silencio succion, identidad+OFF antes de habilitar); LCD L055 Modulo Emulador / FAE-MSE-MVE mismo estilo. Proyecto LCD.4Dg/LCD.dat/LCD.gci segun renombre usuario. Compilado y probado en adaptador, no cargado en hardware. Siguientes R024/L056.

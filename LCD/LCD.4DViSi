@@ -531,7 +531,7 @@ StaticText
     Alias                        name
     Alignment                    Left
     AutoSize                     Yes
-    Caption                      'Module Emulator'
+    Caption                      'Modulo Emulador'
     Color                        BLACK
     Font.Color                   clBlue
     Font.Effects                 []
@@ -569,7 +569,7 @@ StaticText
     Alias                        module
     Alignment                    Left
     AutoSize                     Yes
-    Caption                      'MSE + FAE'
+    Caption                      'FAE-MSE-MVE'
     Color                        BLACK
     Font.Color                   clBlue
     Font.Effects                 []

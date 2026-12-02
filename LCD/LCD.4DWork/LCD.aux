@@ -1,8 +1,8 @@
 ==============================================================
 ==============================================================
 4DGL Compiler 2.8.1.0 -- Copyright 2004-2016 4D Labs
-** C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L054_Verde_Bus\Proyecto_Workshop\JBC.4Dg
-compiled Thu Dec 03 00:33:55 2026
+** C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L055_Presentacion\Proyecto_Workshop\LCD.4Dg
+compiled Thu Dec 03 00:54:49 2026
 
 ==============================================================
 ==============================================================
@@ -10,35 +10,38 @@ compiled Thu Dec 03 00:33:55 2026
 
 No Ref for file
 [LINKING]
-function 96, LogoNameDraw, address 0xade, stack usage 10 + 4 
-height                                 4  word     [local]  (usage 6)
-width                                  3  word     [local]  (usage 9)
-py                                     2  word     [local]  (usage 12)
-px                                     1  word     [local]  (usage 12)
-x                                      5  word     [local]  (usage 6)
+function 97, LogoLineDraw, address 0xae6, stack usage 6 + 4 
+height                                 2  word     [local]  (usage 9)
+py                                     1  word     [local]  (usage 12)
+x                                      3  word     [local]  (usage 6)
+resource                               1  word     [arg]  (usage 6)
+label                                  1  word     [arg]  (usage 6)
 
 [LINKING]
-function 95, PumpIconDraw, address 0xb8c, stack usage 6 + 4 
+function 96, LogoNameDraw, address 0xb7d, stack usage 0 + 4 
+
+[LINKING]
+function 95, PumpIconDraw, address 0xb94, stack usage 6 + 4 
 frames                                 3  word     [local]  (usage 9)
 frame                                  2  word     [local]  (usage 24)
 force                                  1  word     [arg]  (usage 6)
 resource                               1  word     [local]  (usage 9)
 
 [LINKING]
-function 94, PumpIconResource, address 0xc40, stack usage 0 + 4 
+function 94, PumpIconResource, address 0xc48, stack usage 0 + 4 
 
 [LINKING]
-function 93, ValueUnit, address 0xc4f, stack usage 0 + 4 
+function 93, ValueUnit, address 0xc57, stack usage 0 + 4 
 value                                  1  word     [arg]  (usage 3)
 unit                                   1  word     [arg]  (usage 3)
 
 [LINKING]
-function 92, ValueTenths, address 0xc65, stack usage 0 + 4 
+function 92, ValueTenths, address 0xc6d, stack usage 0 + 4 
 value                                  1  word     [arg]  (usage 6)
 unit                                   1  word     [arg]  (usage 3)
 
 [LINKING]
-function 91, DialogNotice, address 0xc95, stack usage 0 + 4 
+function 91, DialogNotice, address 0xc9d, stack usage 0 + 4 
 extra                                  2  word     [arg]  (usage 6)
 action                                 2  word     [arg]  (usage 6)
 detail                                 1  word     [arg]  (usage 3)
@@ -46,34 +49,34 @@ colour                                 3  word     [arg]  (usage 3)
 title                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 90, DialogQuestion, address 0xcd5, stack usage 0 + 4 
+function 90, DialogQuestion, address 0xcdd, stack usage 0 + 4 
 title                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 89, DialogFrame, address 0xce9, stack usage 0 + 4 
+function 89, DialogFrame, address 0xcf1, stack usage 0 + 4 
 top                                    1  word     [arg]  (usage 12)
 
 [LINKING]
-function 88, ConfirmButtons, address 0xd19, stack usage 0 + 4 
+function 88, ConfirmButtons, address 0xd21, stack usage 0 + 4 
 
 [LINKING]
-function 87, ResourceFrame, address 0xd3b, stack usage 0 + 4 
+function 87, ResourceFrame, address 0xd43, stack usage 0 + 4 
 frame                                  1  word     [arg]  (usage 3)
 resource                               1  word     [arg]  (usage 6)
 
 [LINKING]
-function 86, MenuCard, address 0xd54, stack usage 0 + 4 
+function 86, MenuCard, address 0xd5c, stack usage 0 + 4 
 y                                      1  word     [arg]  (usage 6)
 label                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 85, TextStyle, address 0xd84, stack usage 0 + 4 
+function 85, TextStyle, address 0xd8c, stack usage 0 + 4 
 font                                   1  word     [arg]  (usage 3)
 background                             2  word     [arg]  (usage 3)
 colour                                 1  word     [arg]  (usage 3)
 
 [LINKING]
-function 84, ScreenConfirm, address 0xdd5, stack usage 14 + 4 
+function 84, ScreenConfirm, address 0xddd, stack usage 14 + 4 
 oldStatus                              7  word     [local]  (usage 6)
 result                                 5  word     [local]  (usage 18)
 done                                   6  word     [local]  (usage 12)
@@ -83,12 +86,12 @@ held                                   1  word     [local]  (usage 12)
 state                                  2  word     [local]  (usage 12)
 
 [LINKING]
-function 83, ScreenValue, address 0xf99, stack usage 2 + 4 
+function 83, ScreenValue, address 0xfa1, stack usage 2 + 4 
 row                                    1  word     [arg]  (usage 21)
 y                                      1  word     [local]  (usage 12)
 
 [LINKING]
-function 82, ScreenInformation, address 0x1060, stack usage 14 + 4 
+function 82, ScreenInformation, address 0x1068, stack usage 14 + 4 
 done                                   1  word     [local]  (usage 9)
 x                                      4  word     [local]  (usage 9)
 y                                      5  word     [local]  (usage 9)
@@ -98,21 +101,21 @@ oldFresh                               7  word     [local]  (usage 9)
 state                                  3  word     [local]  (usage 12)
 
 [LINKING]
-function 81, InformationDraw, address 0x1138, stack usage 0 + 4 
+function 81, InformationDraw, address 0x1140, stack usage 0 + 4 
 
 [LINKING]
-function 80, InfoAccept, address 0x125c, stack usage 8 + 4 
+function 80, InfoAccept, address 0x1264, stack usage 8 + 4 
 day                                    4  word     [local]  (usage 15)
 year                                   1  word     [local]  (usage 18)
 month                                  3  word     [local]  (usage 30)
 days                                   2  word     [local]  (usage 15)
 
 [LINKING]
-function 79, ScreenIntroduction, address 0x1394, stack usage 2 + 4 
+function 79, ScreenIntroduction, address 0x139c, stack usage 2 + 4 
 state                                  1  word     [local]  (usage 6)
 
 [LINKING]
-function 78, ScreenGesture, address 0x140e, stack usage 6 + 4 
+function 78, ScreenGesture, address 0x1416, stack usage 6 + 4 
 dy                                     2  word     [local]  (usage 9)
 dx                                     1  word     [local]  (usage 9)
 target                                 3  word     [local]  (usage 18)
@@ -121,7 +124,7 @@ y                                      2  word     [arg]  (usage 6)
 state                                  1  word     [arg]  (usage 21)
 
 [LINKING]
-function 77, ScreenOpen, address 0x15a1, stack usage 16 + 4 
+function 77, ScreenOpen, address 0x15a9, stack usage 16 + 4 
 row                                    6  word     [local]  (usage 15)
 changed                                8  word     [local]  (usage 9)
 done                                   1  word     [local]  (usage 15)
@@ -132,23 +135,23 @@ i                                      7  word     [local]  (usage 57)
 state                                  3  word     [local]  (usage 12)
 
 [LINKING]
-function 76, ScreenDraw, address 0x1845, stack usage 6 + 4 
+function 76, ScreenDraw, address 0x184d, stack usage 6 + 4 
 y                                      2  word     [local]  (usage 12)
 i                                      1  word     [local]  (usage 27)
 label                                  3  word     [local]  (usage 18)
 
 [LINKING]
-function 75, ScreenAdjust, address 0x1961, stack usage 2 + 4 
+function 75, ScreenAdjust, address 0x1969, stack usage 2 + 4 
 value                                  1  word     [local]  (usage 60)
 row                                    1  word     [arg]  (usage 27)
 direction                              1  word     [arg]  (usage 9)
 
 [LINKING]
-function 74, ScreenSave, address 0x1a63, stack usage 2 + 4 
+function 74, ScreenSave, address 0x1a6b, stack usage 2 + 4 
 first                                  1  word     [local]  (usage 12)
 
 [LINKING]
-function 73, ScreenWrite, address 0x1acd, stack usage 12 + 4 
+function 73, ScreenWrite, address 0x1ad5, stack usage 12 + 4 
 slot                                   1  word     [arg]  (usage 6)
 closed                                 4  word     [local]  (usage 6)
 fh                                     2  word     [local]  (usage 12)
@@ -158,12 +161,12 @@ name                                   1  word     [local]  (usage 15)
 count                                  3  word     [local]  (usage 6)
 
 [LINKING]
-function 72, ScreenLoad, address 0x1be4, stack usage 4 + 4 
+function 72, ScreenLoad, address 0x1bec, stack usage 4 + 4 
 valid                                  2  word     [local]  (usage 12)
 i                                      1  word     [local]  (usage 15)
 
 [LINKING]
-function 71, ScreenRead, address 0x1c3c, stack usage 12 + 4 
+function 71, ScreenRead, address 0x1c44, stack usage 12 + 4 
 slot                                   1  word     [arg]  (usage 3)
 closed                                 4  word     [local]  (usage 6)
 fh                                     2  word     [local]  (usage 12)
@@ -173,28 +176,28 @@ name                                   1  word     [local]  (usage 9)
 count                                  3  word     [local]  (usage 12)
 
 [LINKING]
-function 70, ScreenTask, address 0x1e37, stack usage 2 + 4 
+function 70, ScreenTask, address 0x1e3f, stack usage 2 + 4 
 active                                 1  word     [local]  (usage 9)
 
 [LINKING]
-function 69, ScreenWake, address 0x1f02, stack usage 0 + 4 
+function 69, ScreenWake, address 0x1f0a, stack usage 0 + 4 
 
 [LINKING]
-function 68, ScreenApply, address 0x1f22, stack usage 0 + 4 
+function 68, ScreenApply, address 0x1f2a, stack usage 0 + 4 
 level                                  1  word     [arg]  (usage 21)
 
 [LINKING]
-function 67, ScreenDefaults, address 0x1f55, stack usage 0 + 4 
+function 67, ScreenDefaults, address 0x1f5d, stack usage 0 + 4 
 
 [LINKING]
-function 66, Formdatos, address 0x1f74, stack usage 0 + 4 
+function 66, Formdatos, address 0x1f7c, stack usage 0 + 4 
 
 [LINKING]
-function 65, MainModuleTitlesDraw, address 0x2062, stack usage 0 + 4 
+function 65, MainModuleTitlesDraw, address 0x206a, stack usage 0 + 4 
 force                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 64, MainModuleTitle, address 0x20aa, stack usage 12 + 4 
+function 64, MainModuleTitle, address 0x20b2, stack usage 12 + 4 
 height                                 4  word     [local]  (usage 15)
 width                                  3  word     [local]  (usage 6)
 textHeight                             6  word     [local]  (usage 12)
@@ -205,14 +208,14 @@ resource                               1  word     [arg]  (usage 12)
 label                                  1  word     [arg]  (usage 9)
 
 [LINKING]
-function 63, MainPumpPowerDraw, address 0x21a1, stack usage 6 + 4 
+function 63, MainPumpPowerDraw, address 0x21a9, stack usage 6 + 4 
 width                                  1  word     [local]  (usage 12)
 barFrame                               2  word     [local]  (usage 9)
 force                                  1  word     [arg]  (usage 3)
 label                                  3  word     [local]  (usage 9)
 
 [LINKING]
-function 62, RpmResourceLabel, address 0x229b, stack usage 8 + 4 
+function 62, RpmResourceLabel, address 0x22a3, stack usage 8 + 4 
 fault                                  1  word     [arg]  (usage 3)
 height                                 2  word     [local]  (usage 9)
 left                                   4  word     [local]  (usage 9)
@@ -221,10 +224,10 @@ py                                     1  word     [local]  (usage 15)
 resource                               1  word     [arg]  (usage 9)
 
 [LINKING]
-function 61, DrawRPMLabel, address 0x233f, stack usage 0 + 4 
+function 61, DrawRPMLabel, address 0x2347, stack usage 0 + 4 
 
 [LINKING]
-function 60, RpmHideResource, address 0x236d, stack usage 8 + 4 
+function 60, RpmHideResource, address 0x2375, stack usage 8 + 4 
 height                                 4  word     [local]  (usage 6)
 width                                  3  word     [local]  (usage 6)
 x                                      1  word     [local]  (usage 9)
@@ -232,55 +235,55 @@ y                                      2  word     [local]  (usage 9)
 resource                               1  word     [arg]  (usage 12)
 
 [LINKING]
-function 59, FanRpmDraw, address 0x23c9, stack usage 6 + 4 
+function 59, FanRpmDraw, address 0x23d1, stack usage 6 + 4 
 layout                                 3  word     [local]  (usage 18)
 percent                                1  word     [local]  (usage 30)
 percent2                               2  word     [local]  (usage 24)
 force                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 58, MainProgramDraw, address 0x2539, stack usage 2 + 4 
+function 58, MainProgramDraw, address 0x2541, stack usage 2 + 4 
 valid                                  1  word     [local]  (usage 12)
 force                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 57, MainStateDraw, address 0x25ff, stack usage 0 + 4 
+function 57, MainStateDraw, address 0x2607, stack usage 0 + 4 
 top                                    1  word     [arg]  (usage 6)
 module                                 2  word     [arg]  (usage 21)
 purge                                  2  word     [arg]  (usage 15)
 state                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 56, FaeAlertAlternate, address 0x273a, stack usage 6 + 4 
+function 56, FaeAlertAlternate, address 0x2742, stack usage 6 + 4 
 running                                2  word     [local]  (usage 9)
 key                                    3  word     [local]  (usage 9)
 mask                                   1  word     [local]  (usage 9)
 
 [LINKING]
-function 55, MainBusDraw, address 0x27fe, stack usage 0 + 4 
+function 55, MainBusDraw, address 0x2806, stack usage 0 + 4 
 top                                    1  word     [arg]  (usage 3)
 module                                 2  word     [arg]  (usage 15)
 bus                                    1  word     [arg]  (usage 6)
 
 [LINKING]
-function 54, MainAddressDraw, address 0x28e9, stack usage 0 + 4 
+function 54, MainAddressDraw, address 0x28f1, stack usage 0 + 4 
 address                                1  word     [arg]  (usage 27)
 
 [LINKING]
-function 53, MainStatusLine, address 0x299a, stack usage 2 + 4 
+function 53, MainStatusLine, address 0x29a2, stack usage 2 + 4 
 height                                 1  word     [local]  (usage 6)
 top                                    1  word     [arg]  (usage 12)
 label                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 52, FiltersMainDraw, address 0x29f4, stack usage 6 + 4 
+function 52, FiltersMainDraw, address 0x29fc, stack usage 6 + 4 
 saturation                             2  word     [local]  (usage 18)
 force                                  1  word     [arg]  (usage 9)
 carbon                                 1  word     [local]  (usage 18)
 flags                                  3  word     [local]  (usage 18)
 
 [LINKING]
-function 51, LogoVersionDraw, address 0x2afc, stack usage 10 + 4 
+function 51, LogoVersionDraw, address 0x2b04, stack usage 10 + 4 
 height                                 4  word     [local]  (usage 6)
 width                                  3  word     [local]  (usage 9)
 creditX                                5  word     [local]  (usage 9)
@@ -288,10 +291,10 @@ py                                     2  word     [local]  (usage 12)
 px                                     1  word     [local]  (usage 18)
 
 [LINKING]
-function 50, Formhome, address 0x2bb5, stack usage 0 + 4 
+function 50, Formhome, address 0x2bbd, stack usage 0 + 4 
 
 [LINKING]
-function 49, CountersOpen, address 0x2be5, stack usage 20 + 4 
+function 49, CountersOpen, address 0x2be3, stack usage 20 + 4 
 busy                                   7  word     [local]  (usage 33)
 nextBank                              10  word     [local]  (usage 12)
 done                                   1  word     [local]  (usage 15)
@@ -305,18 +308,18 @@ module                                 1  word     [arg]  (usage 3)
 state                                  3  word     [local]  (usage 12)
 
 [LINKING]
-function 48, CountersConfirmDraw, address 0x2fc1, stack usage 2 + 4 
+function 48, CountersConfirmDraw, address 0x2fbf, stack usage 2 + 4 
 label                                  1  word     [local]  (usage 9)
 
 [LINKING]
-function 47, CountersDraw, address 0x3007, stack usage 6 + 4 
+function 47, CountersDraw, address 0x3005, stack usage 6 + 4 
 force                                  1  word     [arg]  (usage 9)
 y                                      2  word     [local]  (usage 12)
 i                                      1  word     [local]  (usage 45)
 label                                  3  word     [local]  (usage 30)
 
 [LINKING]
-function 46, CountersValueDraw, address 0x32ce, stack usage 18 + 4 
+function 46, CountersValueDraw, address 0x32cc, stack usage 18 + 4 
 value                                  5  word     [local]  (usage 9)
 width                                  9  word     [local]  (usage 9)
 row                                    1  word     [arg]  (usage 18)
@@ -330,7 +333,7 @@ leading                                6  word     [local]  (usage 9)
 divisor                                4  word     [local]  (usage 36)
 
 [LINKING]
-function 45, CountersButton, address 0x366d, stack usage 2 + 4 
+function 45, CountersButton, address 0x366b, stack usage 2 + 4 
 width                                  2  word     [arg]  (usage 9)
 background                             1  word     [local]  (usage 12)
 x                                      1  word     [arg]  (usage 9)
@@ -339,24 +342,24 @@ selected                               3  word     [arg]  (usage 3)
 label                                  2  word     [arg]  (usage 6)
 
 [LINKING]
-function 44, CountersSend, address 0x36df, stack usage 4 + 4 
+function 44, CountersSend, address 0x36dd, stack usage 4 + 4 
 sum                                    2  word     [local]  (usage 12)
 command                                1  word     [arg]  (usage 9)
 i                                      1  word     [local]  (usage 36)
 
 [LINKING]
-function 43, CountersQueue, address 0x37d4, stack usage 0 + 4 
+function 43, CountersQueue, address 0x37d2, stack usage 0 + 4 
 command                                1  word     [arg]  (usage 9)
 
 [LINKING]
-function 42, CountersAccept, address 0x380c, stack usage 8 + 4 
+function 42, CountersAccept, address 0x380a, stack usage 8 + 4 
 valid                                  4  word     [local]  (usage 9)
 limit                                  3  word     [local]  (usage 15)
 v                                      2  word     [local]  (usage 12)
 i                                      1  word     [local]  (usage 45)
 
 [LINKING]
-function 41, Forsetting, address 0x3963, stack usage 20 + 4 
+function 41, Forsetting, address 0x3961, stack usage 20 + 4 
 dirty                                  7  word     [local]  (usage 51)
 repeats                                9  word     [local]  (usage 12)
 repeatDir                              8  word     [local]  (usage 42)
@@ -369,30 +372,30 @@ amount                                10  word     [local]  (usage 9)
 state                                  1  word     [local]  (usage 24)
 
 [LINKING]
-function 40, SettingsExitDestination, address 0x4142, stack usage 0 + 4 
+function 40, SettingsExitDestination, address 0x4140, stack usage 0 + 4 
 
 [LINKING]
-function 39, SettingsDialogOpen, address 0x4161, stack usage 0 + 4 
+function 39, SettingsDialogOpen, address 0x415f, stack usage 0 + 4 
 target                                 1  word     [arg]  (usage 3)
 
 [LINKING]
-function 38, SettingsMaintenanceClose, address 0x4176, stack usage 2 + 4 
+function 38, SettingsMaintenanceClose, address 0x4174, stack usage 2 + 4 
 reload                                 1  word     [local]  (usage 6)
 
 [LINKING]
-function 37, SettingsMaintenanceAnswer, address 0x41bd, stack usage 0 + 4 
+function 37, SettingsMaintenanceAnswer, address 0x41bb, stack usage 0 + 4 
 yes                                    1  word     [arg]  (usage 3)
 
 [LINKING]
-function 36, SettingsMaintenanceOpen, address 0x4244, stack usage 0 + 4 
+function 36, SettingsMaintenanceOpen, address 0x4242, stack usage 0 + 4 
 command                                1  word     [arg]  (usage 9)
 
 [LINKING]
-function 35, SettingsDialogDraw, address 0x429a, stack usage 2 + 4 
+function 35, SettingsDialogDraw, address 0x4298, stack usage 2 + 4 
 title                                  1  word     [local]  (usage 48)
 
 [LINKING]
-function 34, SettingsDialogButton, address 0x4429, stack usage 6 + 4 
+function 34, SettingsDialogButton, address 0x4427, stack usage 6 + 4 
 width                                  1  word     [arg]  (usage 9)
 px                                     1  word     [arg]  (usage 9)
 textColour                             3  word     [local]  (usage 12)
@@ -402,22 +405,22 @@ colour                                 2  word     [arg]  (usage 6)
 label                                  2  word     [arg]  (usage 6)
 
 [LINKING]
-function 33, SettingsDialogLine, address 0x44d2, stack usage 0 + 4 
+function 33, SettingsDialogLine, address 0x44d0, stack usage 0 + 4 
 py                                     1  word     [arg]  (usage 12)
 colour                                 2  word     [arg]  (usage 3)
 label                                  1  word     [arg]  (usage 6)
 
 [LINKING]
-function 32, SettingsAdjust, address 0x455e, stack usage 2 + 4 
+function 32, SettingsAdjust, address 0x455c, stack usage 2 + 4 
 before                                 1  word     [local]  (usage 48)
 direction                              1  word     [arg]  (usage 54)
 amount                                 1  word     [arg]  (usage 39)
 
 [LINKING]
-function 31, SettingsHasChanges, address 0x4a87, stack usage 0 + 4 
+function 31, SettingsHasChanges, address 0x4a85, stack usage 0 + 4 
 
 [LINKING]
-function 30, SettingsDraw, address 0x4bab, stack usage 12 + 4 
+function 30, SettingsDraw, address 0x4ba9, stack usage 12 + 4 
 footer                                 5  word     [local]  (usage 6)
 key                                    2  word     [local]  (usage 9)
 fresh                                  4  word     [local]  (usage 15)
@@ -426,7 +429,7 @@ colour                                 6  word     [local]  (usage 18)
 selected                               3  word     [local]  (usage 21)
 
 [LINKING]
-function 29, MenuBackButton, address 0x4f02, stack usage 8 + 4 
+function 29, MenuBackButton, address 0x4f00, stack usage 8 + 4 
 busy                                   1  word     [arg]  (usage 3)
 face                                   1  word     [local]  (usage 15)
 border                                 4  word     [local]  (usage 9)
@@ -435,11 +438,11 @@ pressed                                1  word     [arg]  (usage 3)
 label                                  2  word     [local]  (usage 12)
 
 [LINKING]
-function 28, SettingsBackButton, address 0x4ff4, stack usage 0 + 4 
+function 28, SettingsBackButton, address 0x4ff2, stack usage 0 + 4 
 pressed                                1  word     [arg]  (usage 3)
 
 [LINKING]
-function 27, SettingsPaintRow, address 0x5003, stack usage 14 + 4 
+function 27, SettingsPaintRow, address 0x5001, stack usage 14 + 4 
 key                                    6  word     [local]  (usage 27)
 row                                    1  word     [local]  (usage 36)
 background                             2  word     [local]  (usage 24)
@@ -451,7 +454,7 @@ colour                                 3  word     [local]  (usage 18)
 label                                  5  word     [local]  (usage 27)
 
 [LINKING]
-function 26, SettingsSelectionDraw, address 0x560b, stack usage 8 + 4 
+function 26, SettingsSelectionDraw, address 0x5609, stack usage 8 + 4 
 row                                    1  word     [local]  (usage 63)
 background                             2  word     [local]  (usage 18)
 action                                 4  word     [local]  (usage 9)
@@ -459,13 +462,13 @@ i                                      1  word     [arg]  (usage 18)
 border                                 3  word     [local]  (usage 21)
 
 [LINKING]
-function 25, MainAlertDraw, address 0x5767, stack usage 2 + 4 
+function 25, MainAlertDraw, address 0x5765, stack usage 2 + 4 
 top                                    1  word     [arg]  (usage 6)
 module                                 1  word     [arg]  (usage 6)
 mask                                   1  word     [local]  (usage 45)
 
 [LINKING]
-function 24, FiltersAlertLabels, address 0x58ca, stack usage 8 + 4 
+function 24, FiltersAlertLabels, address 0x58c8, stack usage 8 + 4 
 carbonAlert                            1  word     [local]  (usage 12)
 fanAlert                               3  word     [local]  (usage 12)
 satAlert                               2  word     [local]  (usage 12)
@@ -473,7 +476,7 @@ force                                  1  word     [arg]  (usage 9)
 colour                                 4  word     [local]  (usage 27)
 
 [LINKING]
-function 23, MainPercentLabel, address 0x59a6, stack usage 16 + 4 
+function 23, MainPercentLabel, address 0x59a4, stack usage 16 + 4 
 digitHeight                            5  word     [local]  (usage 12)
 height                                 6  word     [local]  (usage 12)
 top                                    3  word     [local]  (usage 15)
@@ -488,51 +491,51 @@ labelWidth                             7  word     [local]  (usage 9)
 label                                  2  word     [arg]  (usage 6)
 
 [LINKING]
-function 22, SettingsRowAlert, address 0x5ac9, stack usage 0 + 4 
+function 22, SettingsRowAlert, address 0x5ac7, stack usage 0 + 4 
 i                                      1  word     [arg]  (usage 6)
 
 [LINKING]
-function 21, SettingsArrowButton, address 0x5b16, stack usage 2 + 4 
+function 21, SettingsArrowButton, address 0x5b14, stack usage 2 + 4 
 up                                     2  word     [arg]  (usage 3)
 py                                     1  word     [arg]  (usage 30)
 px                                     1  word     [arg]  (usage 30)
 i                                      1  word     [local]  (usage 42)
 
 [LINKING]
-function 20, SettingsIsEditable, address 0x5c0f, stack usage 0 + 4 
+function 20, SettingsIsEditable, address 0x5c0d, stack usage 0 + 4 
 
 [LINKING]
-function 19, SettingsRowKey, address 0x5d64, stack usage 0 + 4 
+function 19, SettingsRowKey, address 0x5d62, stack usage 0 + 4 
 i                                      1  word     [arg]  (usage 63)
 
 [LINKING]
-function 18, SettingsRowIsAction, address 0x5f60, stack usage 0 + 4 
+function 18, SettingsRowIsAction, address 0x5f5e, stack usage 0 + 4 
 i                                      1  word     [arg]  (usage 12)
 
 [LINKING]
-function 17, SettingsChooseModule, address 0x5fc7, stack usage 0 + 4 
+function 17, SettingsChooseModule, address 0x5fc5, stack usage 0 + 4 
 module                                 1  word     [arg]  (usage 18)
 
 [LINKING]
-function 16, MenuHeader, address 0x6037, stack usage 4 + 4 
+function 16, MenuHeader, address 0x6035, stack usage 4 + 4 
 subtitle                               2  word     [local]  (usage 18)
 title                                  1  word     [local]  (usage 18)
 
 [LINKING]
-function 15, MenuThemeHeader, address 0x60b5, stack usage 0 + 4 
+function 15, MenuThemeHeader, address 0x60b3, stack usage 0 + 4 
 subtitle                               1  word     [arg]  (usage 3)
 badge                                  2  word     [arg]  (usage 9)
 title                                  1  word     [arg]  (usage 3)
 
 [LINKING]
-function 14, MenuText, address 0x61e1, stack usage 0 + 4 
+function 14, MenuText, address 0x61df, stack usage 0 + 4 
 py                                     1  word     [arg]  (usage 3)
 px                                     1  word     [arg]  (usage 3)
 background                             2  word     [arg]  (usage 3)
 colour                                 2  word     [arg]  (usage 3)
 
 [LINKING]
-function 13, MenuBox, address 0x61f8, stack usage 0 + 4 
+function 13, MenuBox, address 0x61f6, stack usage 0 + 4 
 w                                      2  word     [arg]  (usage 12)
 x                                      1  word     [arg]  (usage 24)
 y                                      1  word     [arg]  (usage 24)
@@ -540,23 +543,23 @@ h                                      2  word     [arg]  (usage 12)
 colour                                 3  word     [arg]  (usage 12)
 
 [LINKING]
-function 12, SettingsText, address 0x627b, stack usage 0 + 4 
+function 12, SettingsText, address 0x6279, stack usage 0 + 4 
 py                                     1  word     [arg]  (usage 3)
 px                                     1  word     [arg]  (usage 3)
 background                             2  word     [arg]  (usage 3)
 colour                                 2  word     [arg]  (usage 3)
 
 [LINKING]
-function 11, SettingsCopy, address 0x62a2, stack usage 0 + 4 
+function 11, SettingsCopy, address 0x62a0, stack usage 0 + 4 
 
 [LINKING]
-function 10, SettingsSend, address 0x634d, stack usage 4 + 4 
+function 10, SettingsSend, address 0x634b, stack usage 4 + 4 
 sum                                    2  word     [local]  (usage 12)
 command                                1  word     [arg]  (usage 3)
 i                                      1  word     [local]  (usage 36)
 
 [LINKING]
-function 9, MainIconHit, address 0x6641, stack usage 8 + 4 
+function 9, MainIconHit, address 0x663f, stack usage 8 + 4 
 w                                      3  word     [local]  (usage 9)
 x                                      1  word     [arg]  (usage 6)
 xx                                     1  word     [local]  (usage 9)
@@ -566,23 +569,23 @@ h                                      4  word     [local]  (usage 9)
 resource                               1  word     [arg]  (usage 12)
 
 [LINKING]
-function 8, LocalReceive, address 0x66bb, stack usage 2 + 4 
+function 8, LocalReceive, address 0x66b9, stack usage 2 + 4 
 previous                               1  word     [local]  (usage 6)
 
 [LINKING]
-function 7, LocalHeartbeat, address 0x6788, stack usage 0 + 4 
+function 7, LocalHeartbeat, address 0x6786, stack usage 0 + 4 
 
 [LINKING]
-function 6, LocalToggle, address 0x67e7, stack usage 0 + 4 
+function 6, LocalToggle, address 0x67e5, stack usage 0 + 4 
 bit                                    1  word     [arg]  (usage 3)
 
 [LINKING]
-function 5, LocalSend, address 0x682b, stack usage 4 + 4 
+function 5, LocalSend, address 0x6829, stack usage 4 + 4 
 sum                                    2  word     [local]  (usage 12)
 i                                      1  word     [local]  (usage 36)
 
 [LINKING]
-function 4, LcdReceive, address 0x68eb, stack usage 20 + 4 
+function 4, LcdReceive, address 0x68e9, stack usage 20 + 4 
 n                                      2  word     [local]  (usage 12)
 newDemo                                9  word     [local]  (usage 24)
 sum                                    4  word     [local]  (usage 12)
@@ -595,12 +598,12 @@ newFae                                 7  word     [local]  (usage 54)
 newMse                                 6  word     [local]  (usage 84)
 
 [LINKING]
-function 3, PumpAnimationTask, address 0x745f, stack usage 4 + 4 
+function 3, PumpAnimationTask, address 0x745d, stack usage 4 + 4 
 frames                                 1  word     [local]  (usage 12)
 nextFrame                              2  word     [local]  (usage 6)
 
 [LINKING]
-function 2, main(main entry point), address 0x7504, stack usage 30 + 4 
+function 2, main(main entry point), address 0x7502, stack usage 30 + 4 
 fancount                               2  word     [local]  (usage 21)
 ultimoFAE                              6  word     [local]  (usage 12)
 ultimoMSE                              5  word     [local]  (usage 12)
@@ -618,7 +621,7 @@ fanPaso                                4  word     [local]  (usage 9)
 state                                  1  word     [local]  (usage 6)
 
 [LINKING]
-function 1, ledDigitsDisplay2, address 0x7c7f, stack usage 12 + 4 
+function 1, ledDigitsDisplay2, address 0x7c7d, stack usage 12 + 4 
 newval                                 1  word     [arg]  (usage 6)
 Digits                                 2  word     [arg]  (usage 9)
 baseY                                  5  word     [local]  (usage 6)
@@ -705,9 +708,9 @@ FAE_PROG_HIGH                     00000002          2  (usage 6)
 FAE_PROG_LOW                      00000000          0  (usage 6)
 FAE_PROG_MEDIUM                   00000001          1  (usage 6)
 FONT_2                            00000002          2  (usage 15)
-FONT_3                            00000003          3  (usage 15)
-FONT_4                            00000004          4  (usage 9)
-FONT_ID                           00000002          2  (usage 36)
+FONT_3                            00000003          3  (usage 12)
+FONT_4                            00000004          4  (usage 12)
+FONT_ID                           00000002          2  (usage 33)
 idatos                            00000000          0  (usage 3)
 ifae_module                       00000006          6  (usage 3)
 ifae_speed                        00000001          1  (usage 12)
@@ -723,14 +726,14 @@ ilogo                             00000017         23  (usage 3)
 IMAGE_FRAMES                      00000008          8  (usage 9)
 IMAGE_HEIGHT                      00000005          5  (usage 21)
 IMAGE_INDEX                       00000009          9  (usage 6)
-IMAGE_WIDTH                       00000004          4  (usage 18)
-IMAGE_XPOS                        00000002          2  (usage 30)
+IMAGE_WIDTH                       00000004          4  (usage 15)
+IMAGE_XPOS                        00000002          2  (usage 27)
 IMAGE_YPOS                        00000003          3  (usage 27)
 imodule                           0000001A         26  (usage 3)
 imse_module                       00000003          3  (usage 6)
 imse_vacum                        00000002          2  (usage 9)
 imsepor                           00000004          4  (usage 12)
-iname                             00000018         24  (usage 12)
+iname                             00000018         24  (usage 3)
 iSmartGauge2                      00000015         21  (usage 6)
 iSmartKnob1                       0000000B         11  (usage 9)
 iversion                          00000019         25  (usage 12)
@@ -752,7 +755,7 @@ ON                                00000001          1  (usage 6)
 OPAQUE                            00000001          1  (usage 3)
 RED                               0000F800      63488  (usage 45)
 RUNFLASH                          00000080        128  (usage 3)
-STR                               00000080        128  (usage 48)
+STR                               00000080        128  (usage 51)
 TEXT_COLOUR                       00000000          0  (usage 48)
 TEXT_HEIGHT                       00000004          4  (usage 6)
 TEXT_HIGHLIGHT                    00000001          1  (usage 3)
@@ -778,7 +781,7 @@ TOUCH_STATUS                      00000000          0  (usage 21)
 WHITE                             0000FFFF      65535  (usage 111)
 
 [PmmC FUNCTIONS]
-charheight                        FFFFFFF4         -12  args=1 r=1  (usage 18)
+charheight                        FFFFFFF4         -12  args=1 r=1  (usage 21)
 charwidth                         FFFFFFF5         -11  args=1 r=1  (usage 9)
 com_Count                         FFFFFF08        -248  args=0 r=1  (usage 3)
 com_Error                         FFFFFF00        -256  args=0 r=1  (usage 3)
@@ -803,9 +806,9 @@ gfx_RectangleFilled               FFFFFF79        -135  args=5 r=0  (usage 93)
 gfx_ScreenMode                    FFFFFF42        -190  args=1 r=1  (usage 3)
 gfx_Transparency                  FFFFFF44        -188  args=1 r=1  (usage 9)
 gfx_TransparentColour             FFFFFF45        -187  args=1 r=1  (usage 3)
-img_GetWord                       FFFFFE84        -380  args=3 r=1  (usage 99)
+img_GetWord                       FFFFFE84        -380  args=3 r=1  (usage 93)
 img_SetWord                       FFFFFE85        -379  args=4 r=1  (usage 12)
-img_Show                          FFFFFE83        -381  args=2 r=1  (usage 36)
+img_Show                          FFFFFE83        -381  args=2 r=1  (usage 33)
 pause                             FFFFFFFA          -6  args=1 r=0  (usage 6)
 putstr                            FFFFFFF7          -9  args=1 r=1  (usage 6)
 serin                             FFFFFF14        -236  args=0 r=1  (usage 6)
@@ -817,105 +820,107 @@ sys_GetTimer                      FFFFFE76        -394  args=1 r=1  (usage 48)
 sys_SetTimer                      FFFFFE77        -393  args=2 r=0  (usage 84)
 touch_Get                         FFFFFE68        -408  args=1 r=1  (usage 63)
 touch_Set                         FFFFFE69        -407  args=1 r=0  (usage 6)
+txt_Bold                          FFFFFFE5         -27  args=1 r=1  (usage 6)
 txt_MoveCursor                    FFFFFFF0         -16  args=2 r=0  (usage 3)
-txt_Set                           FFFFFFEF         -17  args=2 r=0  (usage 108)
+txt_Set                           FFFFFFEF         -17  args=2 r=0  (usage 105)
 
 [USER FUNCTIONS]
-ConfirmButtons                    00000D19  args=0 r=0  (usage 6)
-CountersAccept                    0000380C  args=0 r=0  (usage 3)
-CountersButton                    0000366D  args=5 r=0  (usage 9)
-CountersConfirmDraw               00002FC1  args=0 r=0  (usage 3)
-CountersDraw                      00003007  args=1 r=0  (usage 3)
-CountersOpen                      00002BE5  args=1 r=0  (usage 3)
-CountersQueue                     000037D4  args=1 r=0  (usage 12)
-CountersSend                      000036DF  args=1 r=0  (usage 3)
-CountersValueDraw                 000032CE  args=2 r=0  (usage 3)
-DialogFrame                       00000CE9  args=1 r=0  (usage 6)
-DialogNotice                      00000C95  args=5 r=0  (usage 24)
-DialogQuestion                    00000CD5  args=1 r=0  (usage 6)
-DrawRPMLabel                      0000233F  args=0 r=0  (usage 9)
-FaeAlertAlternate                 0000273A  args=0 r=0  (usage 6)
-FanRpmDraw                        000023C9  args=1 r=0  (usage 6)
-FiltersAlertLabels                000058CA  args=1 r=0  (usage 3)
-FiltersMainDraw                   000029F4  args=1 r=0  (usage 6)
-Formdatos                         00001F74  args=0 r=0  (usage 9)
-Formhome                          00002BB5  args=0 r=0  (usage 3)
-Forsetting                        00003963  args=0 r=0  (usage 3)
-InfoAccept                        0000125C  args=0 r=0  (usage 3)
-InformationDraw                   00001138  args=0 r=0  (usage 3)
-LcdReceive                        000068EB  args=0 r=0  (usage 42)
-ledDigitsDisplay2                 00007C7F  args=6 r=0  (usage 24)
-LocalHeartbeat                    00006788  args=0 r=0  (usage 3)
-LocalReceive                      000066BB  args=0 r=0  (usage 3)
-LocalSend                         0000682B  args=0 r=0  (usage 9)
-LocalToggle                       000067E7  args=1 r=0  (usage 6)
-LogoNameDraw                      00000ADE  args=0 r=0  (usage 3)
-LogoVersionDraw                   00002AFC  args=0 r=0  (usage 3)
-MainAddressDraw                   000028E9  args=1 r=0  (usage 6)
-MainAlertDraw                     00005767  args=2 r=0  (usage 3)
-MainBusDraw                       000027FE  args=3 r=0  (usage 12)
-MainIconHit                       00006641  args=3 r=0  (usage 6)
-MainModuleTitle                   000020AA  args=2 r=0  (usage 9)
-MainModuleTitlesDraw              00002062  args=1 r=0  (usage 6)
-MainPercentLabel                  000059A6  args=4 r=0  (usage 15)
-MainProgramDraw                   00002539  args=1 r=0  (usage 6)
-MainPumpPowerDraw                 000021A1  args=1 r=0  (usage 9)
-MainStateDraw                     000025FF  args=4 r=0  (usage 12)
-MainStatusLine                    0000299A  args=2 r=0  (usage 15)
-MenuBackButton                    00004F02  args=2 r=0  (usage 9)
-MenuBox                           000061F8  args=5 r=0  (usage 45)
-MenuCard                          00000D54  args=2 r=0  (usage 15)
-MenuHeader                        00006037  args=0 r=0  (usage 3)
-MenuText                          000061E1  args=4 r=0  (usage 69)
-MenuThemeHeader                   000060B5  args=3 r=0  (usage 12)
-PumpAnimationTask                 0000745F  args=0 r=0  (usage 6)
-PumpIconDraw                      00000B8C  args=1 r=0  (usage 9)
-PumpIconResource                  00000C40  args=0 r=0  (usage 6)
-ResourceFrame                     00000D3B  args=2 r=0  (usage 33)
-RpmHideResource                   0000236D  args=1 r=0  (usage 15)
-RpmResourceLabel                  0000229B  args=2 r=0  (usage 9)
-ScreenAdjust                      00001961  args=2 r=0  (usage 6)
-ScreenApply                       00001F22  args=1 r=0  (usage 9)
-ScreenConfirm                     00000DD5  args=0 r=0  (usage 3)
-ScreenDefaults                    00001F55  args=0 r=0  (usage 6)
-ScreenDraw                        00001845  args=0 r=0  (usage 9)
-ScreenGesture                     0000140E  args=3 r=0  (usage 3)
-ScreenInformation                 00001060  args=0 r=0  (usage 3)
-ScreenIntroduction                00001394  args=0 r=0  (usage 3)
-ScreenLoad                        00001BE4  args=0 r=0  (usage 3)
-ScreenOpen                        000015A1  args=0 r=0  (usage 3)
-ScreenRead                        00001C3C  args=1 r=0  (usage 12)
-ScreenSave                        00001A63  args=0 r=0  (usage 3)
-ScreenTask                        00001E37  args=0 r=0  (usage 3)
-ScreenValue                       00000F99  args=1 r=0  (usage 12)
-ScreenWake                        00001F02  args=0 r=0  (usage 30)
-ScreenWrite                       00001ACD  args=1 r=0  (usage 6)
-SettingsAdjust                    0000455E  args=2 r=0  (usage 6)
-SettingsArrowButton               00005B16  args=3 r=0  (usage 12)
-SettingsBackButton                00004FF4  args=1 r=0  (usage 9)
-SettingsChooseModule              00005FC7  args=1 r=0  (usage 21)
-SettingsCopy                      000062A2  args=0 r=0  (usage 12)
-SettingsDialogButton              00004429  args=4 r=0  (usage 9)
-SettingsDialogDraw                0000429A  args=0 r=0  (usage 39)
-SettingsDialogLine                000044D2  args=3 r=0  (usage 12)
-SettingsDialogOpen                00004161  args=1 r=0  (usage 9)
-SettingsDraw                      00004BAB  args=0 r=0  (usage 3)
-SettingsExitDestination           00004142  args=0 r=0  (usage 6)
-SettingsHasChanges                00004A87  args=0 r=0  (usage 12)
-SettingsIsEditable                00005C0F  args=0 r=0  (usage 15)
-SettingsMaintenanceAnswer         000041BD  args=1 r=0  (usage 6)
-SettingsMaintenanceClose          00004176  args=0 r=0  (usage 3)
-SettingsMaintenanceOpen           00004244  args=1 r=0  (usage 3)
-SettingsPaintRow                  00005003  args=2 r=0  (usage 6)
-SettingsRowAlert                  00005AC9  args=1 r=0  (usage 9)
-SettingsRowIsAction               00005F60  args=1 r=0  (usage 9)
-SettingsRowKey                    00005D64  args=1 r=0  (usage 6)
-SettingsSelectionDraw             0000560B  args=1 r=0  (usage 6)
-SettingsSend                      0000634D  args=1 r=0  (usage 12)
-SettingsText                      0000627B  args=4 r=0  (usage 27)
-TextStyle                         00000D84  args=3 r=0  (usage 9)
-ValueTenths                       00000C65  args=2 r=0  (usage 12)
-ValueUnit                         00000C4F  args=2 r=0  (usage 30)
+ConfirmButtons                    00000D21  args=0 r=0  (usage 6)
+CountersAccept                    0000380A  args=0 r=0  (usage 3)
+CountersButton                    0000366B  args=5 r=0  (usage 9)
+CountersConfirmDraw               00002FBF  args=0 r=0  (usage 3)
+CountersDraw                      00003005  args=1 r=0  (usage 3)
+CountersOpen                      00002BE3  args=1 r=0  (usage 3)
+CountersQueue                     000037D2  args=1 r=0  (usage 12)
+CountersSend                      000036DD  args=1 r=0  (usage 3)
+CountersValueDraw                 000032CC  args=2 r=0  (usage 3)
+DialogFrame                       00000CF1  args=1 r=0  (usage 6)
+DialogNotice                      00000C9D  args=5 r=0  (usage 24)
+DialogQuestion                    00000CDD  args=1 r=0  (usage 6)
+DrawRPMLabel                      00002347  args=0 r=0  (usage 9)
+FaeAlertAlternate                 00002742  args=0 r=0  (usage 6)
+FanRpmDraw                        000023D1  args=1 r=0  (usage 6)
+FiltersAlertLabels                000058C8  args=1 r=0  (usage 3)
+FiltersMainDraw                   000029FC  args=1 r=0  (usage 6)
+Formdatos                         00001F7C  args=0 r=0  (usage 9)
+Formhome                          00002BBD  args=0 r=0  (usage 3)
+Forsetting                        00003961  args=0 r=0  (usage 3)
+InfoAccept                        00001264  args=0 r=0  (usage 3)
+InformationDraw                   00001140  args=0 r=0  (usage 3)
+LcdReceive                        000068E9  args=0 r=0  (usage 42)
+ledDigitsDisplay2                 00007C7D  args=6 r=0  (usage 24)
+LocalHeartbeat                    00006786  args=0 r=0  (usage 3)
+LocalReceive                      000066B9  args=0 r=0  (usage 3)
+LocalSend                         00006829  args=0 r=0  (usage 9)
+LocalToggle                       000067E5  args=1 r=0  (usage 6)
+LogoLineDraw                      00000AE6  args=2 r=0  (usage 6)
+LogoNameDraw                      00000B7D  args=0 r=0  (usage 3)
+LogoVersionDraw                   00002B04  args=0 r=0  (usage 3)
+MainAddressDraw                   000028F1  args=1 r=0  (usage 6)
+MainAlertDraw                     00005765  args=2 r=0  (usage 3)
+MainBusDraw                       00002806  args=3 r=0  (usage 12)
+MainIconHit                       0000663F  args=3 r=0  (usage 6)
+MainModuleTitle                   000020B2  args=2 r=0  (usage 9)
+MainModuleTitlesDraw              0000206A  args=1 r=0  (usage 6)
+MainPercentLabel                  000059A4  args=4 r=0  (usage 15)
+MainProgramDraw                   00002541  args=1 r=0  (usage 6)
+MainPumpPowerDraw                 000021A9  args=1 r=0  (usage 9)
+MainStateDraw                     00002607  args=4 r=0  (usage 12)
+MainStatusLine                    000029A2  args=2 r=0  (usage 15)
+MenuBackButton                    00004F00  args=2 r=0  (usage 9)
+MenuBox                           000061F6  args=5 r=0  (usage 45)
+MenuCard                          00000D5C  args=2 r=0  (usage 15)
+MenuHeader                        00006035  args=0 r=0  (usage 3)
+MenuText                          000061DF  args=4 r=0  (usage 69)
+MenuThemeHeader                   000060B3  args=3 r=0  (usage 12)
+PumpAnimationTask                 0000745D  args=0 r=0  (usage 6)
+PumpIconDraw                      00000B94  args=1 r=0  (usage 9)
+PumpIconResource                  00000C48  args=0 r=0  (usage 6)
+ResourceFrame                     00000D43  args=2 r=0  (usage 33)
+RpmHideResource                   00002375  args=1 r=0  (usage 15)
+RpmResourceLabel                  000022A3  args=2 r=0  (usage 9)
+ScreenAdjust                      00001969  args=2 r=0  (usage 6)
+ScreenApply                       00001F2A  args=1 r=0  (usage 9)
+ScreenConfirm                     00000DDD  args=0 r=0  (usage 3)
+ScreenDefaults                    00001F5D  args=0 r=0  (usage 6)
+ScreenDraw                        0000184D  args=0 r=0  (usage 9)
+ScreenGesture                     00001416  args=3 r=0  (usage 3)
+ScreenInformation                 00001068  args=0 r=0  (usage 3)
+ScreenIntroduction                0000139C  args=0 r=0  (usage 3)
+ScreenLoad                        00001BEC  args=0 r=0  (usage 3)
+ScreenOpen                        000015A9  args=0 r=0  (usage 3)
+ScreenRead                        00001C44  args=1 r=0  (usage 12)
+ScreenSave                        00001A6B  args=0 r=0  (usage 3)
+ScreenTask                        00001E3F  args=0 r=0  (usage 3)
+ScreenValue                       00000FA1  args=1 r=0  (usage 12)
+ScreenWake                        00001F0A  args=0 r=0  (usage 30)
+ScreenWrite                       00001AD5  args=1 r=0  (usage 6)
+SettingsAdjust                    0000455C  args=2 r=0  (usage 6)
+SettingsArrowButton               00005B14  args=3 r=0  (usage 12)
+SettingsBackButton                00004FF2  args=1 r=0  (usage 9)
+SettingsChooseModule              00005FC5  args=1 r=0  (usage 21)
+SettingsCopy                      000062A0  args=0 r=0  (usage 12)
+SettingsDialogButton              00004427  args=4 r=0  (usage 9)
+SettingsDialogDraw                00004298  args=0 r=0  (usage 39)
+SettingsDialogLine                000044D0  args=3 r=0  (usage 12)
+SettingsDialogOpen                0000415F  args=1 r=0  (usage 9)
+SettingsDraw                      00004BA9  args=0 r=0  (usage 3)
+SettingsExitDestination           00004140  args=0 r=0  (usage 6)
+SettingsHasChanges                00004A85  args=0 r=0  (usage 12)
+SettingsIsEditable                00005C0D  args=0 r=0  (usage 15)
+SettingsMaintenanceAnswer         000041BB  args=1 r=0  (usage 6)
+SettingsMaintenanceClose          00004174  args=0 r=0  (usage 3)
+SettingsMaintenanceOpen           00004242  args=1 r=0  (usage 3)
+SettingsPaintRow                  00005001  args=2 r=0  (usage 6)
+SettingsRowAlert                  00005AC7  args=1 r=0  (usage 9)
+SettingsRowIsAction               00005F5E  args=1 r=0  (usage 9)
+SettingsRowKey                    00005D62  args=1 r=0  (usage 6)
+SettingsSelectionDraw             00005609  args=1 r=0  (usage 6)
+SettingsSend                      0000634B  args=1 r=0  (usage 12)
+SettingsText                      00006279  args=4 r=0  (usage 24)
+TextStyle                         00000D8C  args=3 r=0  (usage 12)
+ValueTenths                       00000C6D  args=2 r=0  (usage 12)
+ValueUnit                         00000C57  args=2 r=0  (usage 30)
 
 [GLOBAL VARIABLES]
 actualizarLCD                        386  word       (usage 18)
@@ -1017,7 +1022,7 @@ filterEvent                          541  word       (usage 12)
 filterFlags                          540  word       (usage 15)
 filterLife                           538  word       (usage 12)
 filterSat                            539  word       (usage 12)
-hndl                                   1  word       (usage 150)
+hndl                                   1  word       (usage 141)
 infoDay                               16  word       (usage 12)
 infoEvent                             19  word       (usage 12)
 infoMonth                             17  word       (usage 12)
@@ -1104,180 +1109,180 @@ ScreenOpen.original                  707  word[5]  (member of ScreenOpen)  (usag
 SettingsSend.packet                  607  word[36]  (member of SettingsSend)  (usage 49)
 
 [DATA]
-0007: 4D 6F 64 75 6C 65 20 45 6D 75 6C 61 74 6F 72 00     Module Emulator.
-0017: 2E 00 53 49 00 4E 4F 00 2F 31 35 00 4E 75 6E 63     ..SI.NO./15.Nunc
-0027: 61 00 54 6F 71 75 65 00 54 6F 71 75 65 2B 61 63     a.Toque.Toque+ac
-0037: 74 2E 00 41 63 74 69 76 61 63 69 6F 6E 00 20 73     t..Activacion. s
-0047: 00 49 4E 46 4F 52 4D 41 43 49 4F 4E 00 56 65 72     .INFORMACION.Ver
-0057: 73 69 6F 6E 65 73 20 79 20 66 65 63 68 61 20 64     siones y fecha d
-0067: 65 20 66 69 72 6D 77 61 72 65 00 4C 43 44 3A 00     e firmware.LCD:.
-0077: 4C 30 35 34 00 41 72 64 75 69 6E 6F 3A 00 52 00     L054.Arduino:.R.
-0087: 30 00 53 69 6E 20 64 61 74 6F 73 00 46 65 63 68     0.Sin datos.Fech
-0097: 61 20 66 69 72 6D 77 61 72 65 3A 00 46 65 63 68     a firmware:.Fech
-00A7: 61 73 20 64 69 73 74 69 6E 74 61 73 00 30 31 2E     as distintas.01.
-00B7: 31 32 2E 32 30 32 36 00 50 41 4E 54 41 4C 4C 41     12.2026.PANTALLA
-00C7: 00 50 72 65 66 65 72 65 6E 63 69 61 73 20 64 65     .Preferencias de
-00D7: 6C 20 4C 43 44 00 42 72 69 6C 6C 6F 20 6E 6F 72     l LCD.Brillo nor
-00E7: 6D 61 6C 00 42 72 69 6C 6C 6F 20 61 74 65 6E 75     mal.Brillo atenu
-00F7: 61 64 6F 00 41 74 65 6E 75 61 72 20 74 72 61 73     ado.Atenuar tras
-0107: 00 50 72 65 73 65 6E 74 61 63 69 6F 6E 00 44 65     .Presentacion.De
-0117: 73 70 65 72 74 61 72 00 49 6E 66 6F 72 6D 61 63     spertar.Informac
-0127: 69 6F 6E 00 3E 00 50 6F 72 20 64 65 66 65 63 74     ion.>.Por defect
-0137: 6F 00 55 49 41 2E 43 46 47 00 55 49 42 2E 43 46     o.UIA.CFG.UIB.CF
-0147: 47 00 56 61 63 69 6F 3A 00 4D 56 45 00 4D 53 45     G.Vacio:.MVE.MSE
-0157: 00 46 41 45 00 50 6F 74 65 6E 3A 00 52 50 4D 00     .FAE.Poten:.RPM.
-0167: 50 72 6F 67 2E 3A 00 2D 2D 00 42 61 6A 6F 00 4D     Prog.:.--.Bajo.M
-0177: 65 64 69 6F 00 41 6C 74 6F 00 50 65 72 73 6F 6E     edio.Alto.Person
-0187: 61 6C 69 7A 61 64 6F 00 45 73 74 61 64 6F 3A 00     alizado.Estado:.
-0197: 4D 61 6E 75 61 6C 00 50 75 72 67 61 20 32 35 2E     Manual.Purga 25.
-01A7: 35 2B 20 53 65 67 75 6E 64 6F 73 00 50 75 72 67     5+ Segundos.Purg
-01B7: 61 20 32 35 35 2B 20 53 65 67 75 6E 64 6F 73 00     a 255+ Segundos.
-01C7: 50 75 72 67 61 20 00 2E 30 20 53 65 67 75 6E 64     Purga ..0 Segund
-01D7: 6F 73 00 53 75 63 63 69 6F 6E 00 45 78 74 72 61     os.Succion.Extra
-01E7: 63 63 69 6F 6E 00 52 65 70 6F 73 6F 00 42 75 73     ccion.Reposo.Bus
-01F7: 3A 00 45 73 70 65 72 61 6E 64 6F 20 62 75 73 2E     :.Esperando bus.
-0207: 2E 2E 00 45 72 72 6F 72 20 42 43 43 00 30 78 31     ...Error BCC.0x1
-0217: 00 42 00 46 00 62 79 20 55 70 50 69 63 00 42 4F     .B.F.by UpPic.BO
-0227: 52 52 41 52 20 50 41 52 43 49 41 4C 45 53 3F 00     RRAR PARCIALES?.
-0237: 43 4F 4E 54 41 44 4F 52 45 53 20 4D 53 45 00 43     CONTADORES MSE.C
-0247: 4F 4E 54 41 44 4F 52 45 53 20 46 41 45 00 54 69     ONTADORES FAE.Ti
-0257: 65 6D 70 6F 73 20 79 20 63 69 63 6C 6F 73 20 64     empos y ciclos d
-0267: 65 20 75 73 6F 00 55 53 4F 00 54 4F 54 41 4C 45     e uso.USO.TOTALE
-0277: 53 00 50 41 52 43 49 41 4C 45 53 00 45 6E 63 65     S.PARCIALES.Ence
-0287: 6E 64 69 64 6F 00 54 72 61 62 61 6A 6F 00 50 75     ndido.Trabajo.Pu
-0297: 72 67 61 00 43 69 63 6C 6F 73 00 42 4F 52 52 41     rga.Ciclos.BORRA
-02A7: 52 00 50 61 72 63 69 61 6C 65 73 20 67 75 61 72     R.Parciales guar
-02B7: 64 61 64 6F 73 20 65 6E 20 45 45 50 52 4F 4D 00     dados en EEPROM.
-02C7: 47 75 61 72 64 61 6E 64 6F 20 70 61 72 63 69 61     Guardando parcia
-02D7: 6C 65 73 2E 2E 2E 00 45 72 72 6F 72 20 45 45 50     les....Error EEP
-02E7: 52 4F 4D 2E 20 43 6F 6E 73 75 6C 74 65 20 63 6F     ROM. Consulte co
-02F7: 6E 73 6F 6C 61 2E 00 53 69 6E 20 72 65 73 70 75     nsola..Sin respu
-0307: 65 73 74 61 20 64 65 20 41 72 64 75 69 6E 6F 00     esta de Arduino.
-0317: 52 65 73 75 6C 74 61 64 6F 20 6E 6F 20 63 6F 6E     Resultado no con
-0327: 66 69 72 6D 61 64 6F 2E 20 41 63 74 75 61 6C 69     firmado. Actuali
-0337: 7A 61 6E 64 6F 2E 2E 2E 00 4C 65 79 65 6E 64 6F     zando....Leyendo
-0347: 20 41 72 64 75 69 6E 6F 2E 2E 2E 00 54 69 65 6D      Arduino....Tiem
-0357: 70 6F 20 68 3A 6D 6D 3A 73 73 2E 20 54 6F 74 61     po h:mm:ss. Tota
-0367: 6C 65 73 20 70 72 6F 74 65 67 69 64 6F 73 2E 00     les protegidos..
-0377: 2F 00 47 55 41 52 44 41 52 20 43 41 4D 42 49 4F     /.GUARDAR CAMBIO
-0387: 53 3F 00 43 4F 4E 46 49 52 4D 41 52 20 46 49 4C     S?.CONFIRMAR FIL
-0397: 54 52 4F 20 4E 55 45 56 4F 3F 00 52 45 53 54 41     TRO NUEVO?.RESTA
-03A7: 42 4C 45 43 45 52 20 43 41 52 42 4F 4E 3F 00 47     BLECER CARBON?.G
-03B7: 55 41 52 44 41 4E 44 4F 2E 2E 2E 00 52 45 53 54     UARDANDO....REST
-03C7: 41 42 4C 45 43 49 45 4E 44 4F 2E 2E 2E 00 56 65     ABLECIENDO....Ve
-03D7: 72 69 66 69 63 61 6E 64 6F 20 6D 69 63 72 6F 53     rificando microS
-03E7: 44 00 45 73 63 72 69 62 69 65 6E 64 6F 20 79 20     D.Escribiendo y 
-03F7: 76 65 72 69 66 69 63 61 6E 64 6F 20 45 45 50 52     verificando EEPR
-0407: 4F 4D 00 45 73 70 65 72 65 20 6C 61 20 72 65 73     OM.Espere la res
-0417: 70 75 65 73 74 61 20 64 65 20 41 72 64 75 69 6E     puesta de Arduin
-0427: 6F 00 43 41 4D 42 49 4F 53 20 47 55 41 52 44 41     o.CAMBIOS GUARDA
-0437: 44 4F 53 00 43 41 52 42 4F 4E 20 52 45 53 54 41     DOS.CARBON RESTA
-0447: 42 4C 45 43 49 44 4F 00 46 49 4C 54 52 4F 20 52     BLECIDO.FILTRO R
-0457: 45 53 54 41 42 4C 45 43 49 44 4F 00 6D 69 63 72     ESTABLECIDO.micr
-0467: 6F 53 44 20 76 65 72 69 66 69 63 61 64 61 00 52     oSD verificada.R
-0477: 45 49 4E 49 43 49 41 52 00 45 45 50 52 4F 4D 20     EINICIAR.EEPROM 
-0487: 76 65 72 69 66 69 63 61 64 61 20 63 6F 72 72 65     verificada corre
-0497: 63 74 61 6D 65 6E 74 65 00 43 4F 4E 54 49 4E 55     ctamente.CONTINU
-04A7: 41 52 00 4E 4F 20 53 45 20 50 55 44 4F 20 47 55     AR.NO SE PUDO GU
-04B7: 41 52 44 41 52 00 4E 4F 20 53 45 20 50 55 44 4F     ARDAR.NO SE PUDO
-04C7: 20 52 45 53 54 41 42 4C 45 43 45 52 00 45 73 70      RESTABLECER.Esp
-04D7: 65 72 65 3A 20 73 61 6C 69 64 61 20 6F 20 67 75     ere: salida o gu
-04E7: 61 72 64 61 64 6F 20 61 63 74 69 76 6F 00 52 45     ardado activo.RE
-04F7: 56 49 53 41 52 00 52 65 76 69 73 65 20 6C 6F 73     VISAR.Revise los
-0507: 20 76 61 6C 6F 72 65 73 20 79 20 72 65 69 6E 74      valores y reint
-0517: 65 6E 74 65 00 43 41 4D 42 49 4F 20 44 45 53 44     ente.CAMBIO DESD
-0527: 45 20 4C 41 20 45 53 54 41 43 49 4F 4E 00 53 65     E LA ESTACION.Se
-0537: 20 68 61 6E 20 61 63 74 75 61 6C 69 7A 61 64 6F      han actualizado
-0547: 20 6C 6F 73 20 76 61 6C 6F 72 65 73 00 52 65 76      los valores.Rev
-0557: 69 73 65 20 61 6E 74 65 73 20 64 65 20 76 6F 6C     ise antes de vol
-0567: 76 65 72 20 61 20 67 75 61 72 64 61 72 00 53 49     ver a guardar.SI
-0577: 4E 20 43 4F 4E 46 49 52 4D 41 43 49 4F 4E 00 45     N CONFIRMACION.E
-0587: 6C 20 67 75 61 72 64 61 64 6F 20 70 6F 64 72 69     l guardado podri
-0597: 61 20 68 61 62 65 72 73 65 20 61 70 6C 69 63 61     a haberse aplica
-05A7: 64 6F 00 56 75 65 6C 76 61 20 61 20 65 6E 74 72     do.Vuelva a entr
-05B7: 61 72 20 70 61 72 61 20 63 6F 6D 70 72 6F 62 61     ar para comproba
-05C7: 72 6C 6F 00 56 4F 4C 56 45 52 00 47 75 61 72 64     rlo.VOLVER.Guard
-05D7: 61 6E 64 6F 20 45 45 50 52 4F 4D 2E 2E 2E 00 47     ando EEPROM....G
-05E7: 75 61 72 64 61 64 6F 20 79 20 76 65 72 69 66 69     uardado y verifi
-05F7: 63 61 64 6F 00 43 61 6D 62 69 6F 20 64 65 73 64     cado.Cambio desd
-0607: 65 20 45 4D 55 2E 20 52 65 76 69 73 65 20 6C 6F     e EMU. Revise lo
-0617: 73 20 76 61 6C 6F 72 65 73 2E 00 53 69 6E 20 72     s valores..Sin r
-0627: 65 73 70 75 65 73 74 61 2E 20 56 75 65 6C 76 61     espuesta. Vuelva
-0637: 20 61 20 65 6E 74 72 61 72 2E 00 45 72 72 6F 72      a entrar..Error
-0647: 20 61 6C 20 67 75 61 72 64 61 72 2E 20 50 75 65      al guardar. Pue
-0657: 64 65 20 72 65 69 6E 74 65 6E 74 61 72 2E 00 53     de reintentar..S
-0667: 65 6C 65 63 63 69 6F 6E 65 20 50 65 72 73 6F 6E     eleccione Person
-0677: 61 6C 69 7A 61 64 6F 20 70 61 72 61 20 65 64 69     alizado para edi
-0687: 74 61 72 2E 00 50 75 6C 73 65 20 56 6F 6C 76 65     tar..Pulse Volve
-0697: 72 20 79 20 67 75 61 72 64 65 20 6C 6F 73 20 63     r y guarde los c
-06A7: 61 6D 62 69 6F 73 2E 00 43 61 6D 62 69 6F 73 20     ambios..Cambios 
-06B7: 70 65 6E 64 69 65 6E 74 65 73 20 64 65 20 67 75     pendientes de gu
-06C7: 61 72 64 61 72 00 52 65 69 6E 69 63 69 65 20 41     ardar.Reinicie A
-06D7: 72 64 75 69 6E 6F 20 79 20 65 73 74 61 63 69 6F     rduino y estacio
-06E7: 6E 3A 20 69 64 65 6E 74 69 64 61 64 00 43 61 6C     n: identidad.Cal
-06F7: 69 62 72 65 20 63 6F 6E 20 6D 61 6E 6F 6D 65 74     ibre con manomet
-0707: 72 6F 3B 20 76 61 6C 6F 72 65 73 20 65 6E 20 6D     ro; valores en m
-0717: 56 00 53 69 6E 20 73 65 6E 73 6F 72 3A 20 65 73     V.Sin sensor: es
-0727: 74 69 6D 61 63 69 6F 6E 20 70 6F 72 20 68 6F 72     timacion por hor
-0737: 61 73 20 64 65 20 75 73 6F 00 53 65 6C 65 63 63     as de uso.Selecc
-0747: 69 6F 6E 65 20 75 6E 61 20 74 61 72 6A 65 74 61     ione una tarjeta
-0757: 3B 20 75 73 65 20 6C 61 73 20 66 6C 65 63 68 61     ; use las flecha
-0767: 73 00 47 55 41 52 44 41 4E 44 4F 00 43 4F 4E 54     s.GUARDANDO.CONT
-0777: 41 44 4F 52 45 53 00 53 45 4E 53 4F 52 20 44 45     ADORES.SENSOR DE
-0787: 20 56 41 43 49 4F 00 46 49 4C 54 52 4F 53 00 45      VACIO.FILTROS.E
-0797: 58 54 52 41 43 54 4F 52 00 52 45 53 54 41 42 4C     XTRACTOR.RESTABL
-07A7: 45 43 45 52 20 43 41 52 42 4F 4E 00 46 49 4C 54     ECER CARBON.FILT
-07B7: 52 4F 20 4E 55 45 56 4F 00 46 6F 6E 64 6F 20 64     RO NUEVO.Fondo d
-07C7: 65 20 65 73 63 61 6C 61 00 43 65 72 6F 20 28 61     e escala.Cero (a
-07D7: 74 6D 6F 73 66 65 72 61 29 00 54 65 6E 73 69 6F     tmosfera).Tensio
-07E7: 6E 20 61 20 66 6F 6E 64 6F 00 52 65 66 65 72 65     n a fondo.Refere
-07F7: 6E 63 69 61 20 41 44 43 00 56 65 6E 74 69 6C 61     ncia ADC.Ventila
-0807: 64 6F 72 65 73 00 45 73 63 61 6C 61 20 52 50 4D     dores.Escala RPM
-0817: 20 31 00 45 73 63 61 6C 61 20 52 50 4D 20 32 00      1.Escala RPM 2.
-0827: 46 72 65 63 75 65 6E 63 69 61 20 50 57 4D 00 50     Frecuencia PWM.P
-0837: 65 72 64 69 64 61 20 64 65 20 67 61 74 69 6C 6C     erdida de gatill
-0847: 6F 00 54 69 70 6F 20 64 65 20 73 75 63 63 69 6F     o.Tipo de succio
-0857: 6E 00 50 6F 74 65 6E 63 69 61 20 62 6F 6D 62 61     n.Potencia bomba
-0867: 00 50 72 6F 67 72 61 6D 61 00 46 6C 75 6A 6F 20     .Programa.Flujo 
-0877: 70 65 72 73 6F 6E 61 6C 69 7A 61 64 6F 00 52 65     personalizado.Re
-0887: 74 72 61 73 6F 20 65 6E 20 74 72 61 62 61 6A 6F     traso en trabajo
-0897: 00 45 73 63 61 6C 61 20 52 50 4D 00 43 61 72 62     .Escala RPM.Carb
-08A7: 6F 6E 20 72 65 73 74 61 6E 74 65 20 28 65 73 74     on restante (est
-08B7: 2E 29 00 53 61 74 75 72 61 63 69 6F 6E 20 28 65     .).Saturacion (e
-08C7: 73 74 2E 29 00 56 69 64 61 20 6E 6F 6D 69 6E 61     st.).Vida nomina
-08D7: 6C 20 63 61 72 62 6F 6E 00 56 69 64 61 20 6E 6F     l carbon.Vida no
-08E7: 6D 69 6E 61 6C 20 66 69 6C 74 72 6F 00 20 6B 50     minal filtro. kP
-08F7: 61 00 44 65 73 61 63 74 69 76 61 64 6F 00 20 6B     a.Desactivado. k
-0907: 48 7A 00 4E 6F 20 61 70 6C 69 63 61 62 6C 65 00     Hz.No aplicable.
-0917: 20 25 00 4D 56 45 20 6E 65 75 6D 61 74 69 63 6F      %.MVE neumatico
-0927: 00 4D 53 45 20 65 6C 65 63 74 72 69 63 6F 00 50     .MSE electrico.P
-0937: 72 65 73 65 74 00 53 69 6E 20 64 65 66 69 6E 69     reset.Sin defini
-0947: 72 00 20 68 00 50 72 75 65 62 61 3A 00 53 65 6E     r. h.Prueba:.Sen
-0957: 73 6F 72 20 76 61 63 69 6F 00 50 65 72 64 69 64     sor vacio.Perdid
-0967: 61 20 67 61 74 69 6C 6C 6F 00 46 69 6C 74 72 6F     a gatillo.Filtro
-0977: 20 6F 62 73 74 72 75 69 64 6F 00 50 6F 73 69 62      obstruido.Posib
-0987: 6C 65 20 66 75 67 61 00 52 65 76 69 73 61 72 20     le fuga.Revisar 
-0997: 66 69 6C 74 72 6F 00 45 72 72 6F 72 20 46 41 45     filtro.Error FAE
-09A7: 00 43 61 72 62 6F 6E 20 79 20 66 69 6C 74 72 6F     .Carbon y filtro
-09B7: 00 43 61 72 62 6F 6E 20 61 67 6F 74 61 64 6F 00     .Carbon agotado.
-09C7: 53 61 74 75 72 61 63 69 6F 6E 20 61 6C 74 61 00     Saturacion alta.
-09D7: 43 61 72 62 6F 6E 20 62 61 6A 6F 00 46 61 6E 3A     Carbon bajo.Fan:
-09E7: 00 43 61 72 62 6F 6E 3A 00 53 61 74 75 72 61 3A     .Carbon:.Satura:
-09F7: 00 41 4A 55 53 54 45 53 20 4D 53 45 20 2F 20 4D     .AJUSTES MSE / M
-0A07: 56 45 00 43 6F 6E 74 72 6F 6C 20 64 65 20 73 75     VE.Control de su
-0A17: 63 63 69 6F 6E 00 41 4A 55 53 54 45 53 20 46 41     ccion.AJUSTES FA
-0A27: 45 00 50 72 6F 67 72 61 6D 61 20 79 20 74 69 65     E.Programa y tie
-0A37: 6D 70 6F 73 20 64 65 20 65 78 74 72 61 63 63 69     mpos de extracci
-0A47: 6F 6E 00 46 49 4C 54 52 4F 53 20 46 41 45 00 43     on.FILTROS FAE.C
-0A57: 6F 6E 74 61 64 6F 72 65 73 20 79 20 76 69 64 61     ontadores y vida
-0A67: 20 6E 6F 6D 69 6E 61 6C 00 45 73 63 61 6C 61 20      nominal.Escala 
-0A77: 52 50 4D 20 79 20 66 72 65 63 75 65 6E 63 69 61     RPM y frecuencia
-0A87: 20 50 57 4D 00 45 73 63 61 6C 61 20 79 20 63 61      PWM.Escala y ca
-0A97: 6C 69 62 72 61 63 69 6F 6E 20 65 6E 20 45 45 50     libracion en EEP
-0AA7: 52 4F 4D 00 41 4A 55 53 54 45 53 00 4D 6F 75 6E     ROM.AJUSTES.Moun
-0AB7: 74 69 6E 67 2E 2E 2E 0A 00 53 44 20 6E 6F 20 6D     ting.....SD no m
-0AC7: 6F 6E 74 61 64 61 00 4A 42 43 2E 64 61 74 00 4A     ontada.JBC.dat.J
-0AD7: 42 43 2E 67 63 69 00                                BC.gci.
+0007: 4D 6F 64 75 6C 6F 20 45 6D 75 6C 61 64 6F 72 00     Modulo Emulador.
+0017: 46 41 45 2D 4D 53 45 2D 4D 56 45 00 2E 00 53 49     FAE-MSE-MVE...SI
+0027: 00 4E 4F 00 2F 31 35 00 4E 75 6E 63 61 00 54 6F     .NO./15.Nunca.To
+0037: 71 75 65 00 54 6F 71 75 65 2B 61 63 74 2E 00 41     que.Toque+act..A
+0047: 63 74 69 76 61 63 69 6F 6E 00 20 73 00 49 4E 46     ctivacion. s.INF
+0057: 4F 52 4D 41 43 49 4F 4E 00 56 65 72 73 69 6F 6E     ORMACION.Version
+0067: 65 73 20 79 20 66 65 63 68 61 20 64 65 20 66 69     es y fecha de fi
+0077: 72 6D 77 61 72 65 00 4C 43 44 3A 00 4C 30 35 35     rmware.LCD:.L055
+0087: 00 41 72 64 75 69 6E 6F 3A 00 52 00 30 00 53 69     .Arduino:.R.0.Si
+0097: 6E 20 64 61 74 6F 73 00 46 65 63 68 61 20 66 69     n datos.Fecha fi
+00A7: 72 6D 77 61 72 65 3A 00 46 65 63 68 61 73 20 64     rmware:.Fechas d
+00B7: 69 73 74 69 6E 74 61 73 00 30 31 2E 31 32 2E 32     istintas.01.12.2
+00C7: 30 32 36 00 50 41 4E 54 41 4C 4C 41 00 50 72 65     026.PANTALLA.Pre
+00D7: 66 65 72 65 6E 63 69 61 73 20 64 65 6C 20 4C 43     ferencias del LC
+00E7: 44 00 42 72 69 6C 6C 6F 20 6E 6F 72 6D 61 6C 00     D.Brillo normal.
+00F7: 42 72 69 6C 6C 6F 20 61 74 65 6E 75 61 64 6F 00     Brillo atenuado.
+0107: 41 74 65 6E 75 61 72 20 74 72 61 73 00 50 72 65     Atenuar tras.Pre
+0117: 73 65 6E 74 61 63 69 6F 6E 00 44 65 73 70 65 72     sentacion.Desper
+0127: 74 61 72 00 49 6E 66 6F 72 6D 61 63 69 6F 6E 00     tar.Informacion.
+0137: 3E 00 50 6F 72 20 64 65 66 65 63 74 6F 00 55 49     >.Por defecto.UI
+0147: 41 2E 43 46 47 00 55 49 42 2E 43 46 47 00 56 61     A.CFG.UIB.CFG.Va
+0157: 63 69 6F 3A 00 4D 53 45 00 46 41 45 00 50 6F 74     cio:.MSE.FAE.Pot
+0167: 65 6E 3A 00 52 50 4D 00 50 72 6F 67 2E 3A 00 2D     en:.RPM.Prog.:.-
+0177: 2D 00 42 61 6A 6F 00 4D 65 64 69 6F 00 41 6C 74     -.Bajo.Medio.Alt
+0187: 6F 00 50 65 72 73 6F 6E 61 6C 69 7A 61 64 6F 00     o.Personalizado.
+0197: 45 73 74 61 64 6F 3A 00 4D 61 6E 75 61 6C 00 50     Estado:.Manual.P
+01A7: 75 72 67 61 20 32 35 2E 35 2B 20 53 65 67 75 6E     urga 25.5+ Segun
+01B7: 64 6F 73 00 50 75 72 67 61 20 32 35 35 2B 20 53     dos.Purga 255+ S
+01C7: 65 67 75 6E 64 6F 73 00 50 75 72 67 61 20 00 2E     egundos.Purga ..
+01D7: 30 20 53 65 67 75 6E 64 6F 73 00 53 75 63 63 69     0 Segundos.Succi
+01E7: 6F 6E 00 45 78 74 72 61 63 63 69 6F 6E 00 52 65     on.Extraccion.Re
+01F7: 70 6F 73 6F 00 42 75 73 3A 00 45 73 70 65 72 61     poso.Bus:.Espera
+0207: 6E 64 6F 20 62 75 73 2E 2E 2E 00 45 72 72 6F 72     ndo bus....Error
+0217: 20 42 43 43 00 30 78 31 00 42 00 46 00 62 79 20      BCC.0x1.B.F.by 
+0227: 55 70 50 69 63 00 42 4F 52 52 41 52 20 50 41 52     UpPic.BORRAR PAR
+0237: 43 49 41 4C 45 53 3F 00 43 4F 4E 54 41 44 4F 52     CIALES?.CONTADOR
+0247: 45 53 20 4D 53 45 00 43 4F 4E 54 41 44 4F 52 45     ES MSE.CONTADORE
+0257: 53 20 46 41 45 00 54 69 65 6D 70 6F 73 20 79 20     S FAE.Tiempos y 
+0267: 63 69 63 6C 6F 73 20 64 65 20 75 73 6F 00 55 53     ciclos de uso.US
+0277: 4F 00 54 4F 54 41 4C 45 53 00 50 41 52 43 49 41     O.TOTALES.PARCIA
+0287: 4C 45 53 00 45 6E 63 65 6E 64 69 64 6F 00 54 72     LES.Encendido.Tr
+0297: 61 62 61 6A 6F 00 50 75 72 67 61 00 43 69 63 6C     abajo.Purga.Cicl
+02A7: 6F 73 00 42 4F 52 52 41 52 00 50 61 72 63 69 61     os.BORRAR.Parcia
+02B7: 6C 65 73 20 67 75 61 72 64 61 64 6F 73 20 65 6E     les guardados en
+02C7: 20 45 45 50 52 4F 4D 00 47 75 61 72 64 61 6E 64      EEPROM.Guardand
+02D7: 6F 20 70 61 72 63 69 61 6C 65 73 2E 2E 2E 00 45     o parciales....E
+02E7: 72 72 6F 72 20 45 45 50 52 4F 4D 2E 20 43 6F 6E     rror EEPROM. Con
+02F7: 73 75 6C 74 65 20 63 6F 6E 73 6F 6C 61 2E 00 53     sulte consola..S
+0307: 69 6E 20 72 65 73 70 75 65 73 74 61 20 64 65 20     in respuesta de 
+0317: 41 72 64 75 69 6E 6F 00 52 65 73 75 6C 74 61 64     Arduino.Resultad
+0327: 6F 20 6E 6F 20 63 6F 6E 66 69 72 6D 61 64 6F 2E     o no confirmado.
+0337: 20 41 63 74 75 61 6C 69 7A 61 6E 64 6F 2E 2E 2E      Actualizando...
+0347: 00 4C 65 79 65 6E 64 6F 20 41 72 64 75 69 6E 6F     .Leyendo Arduino
+0357: 2E 2E 2E 00 54 69 65 6D 70 6F 20 68 3A 6D 6D 3A     ....Tiempo h:mm:
+0367: 73 73 2E 20 54 6F 74 61 6C 65 73 20 70 72 6F 74     ss. Totales prot
+0377: 65 67 69 64 6F 73 2E 00 2F 00 47 55 41 52 44 41     egidos../.GUARDA
+0387: 52 20 43 41 4D 42 49 4F 53 3F 00 43 4F 4E 46 49     R CAMBIOS?.CONFI
+0397: 52 4D 41 52 20 46 49 4C 54 52 4F 20 4E 55 45 56     RMAR FILTRO NUEV
+03A7: 4F 3F 00 52 45 53 54 41 42 4C 45 43 45 52 20 43     O?.RESTABLECER C
+03B7: 41 52 42 4F 4E 3F 00 47 55 41 52 44 41 4E 44 4F     ARBON?.GUARDANDO
+03C7: 2E 2E 2E 00 52 45 53 54 41 42 4C 45 43 49 45 4E     ....RESTABLECIEN
+03D7: 44 4F 2E 2E 2E 00 56 65 72 69 66 69 63 61 6E 64     DO....Verificand
+03E7: 6F 20 6D 69 63 72 6F 53 44 00 45 73 63 72 69 62     o microSD.Escrib
+03F7: 69 65 6E 64 6F 20 79 20 76 65 72 69 66 69 63 61     iendo y verifica
+0407: 6E 64 6F 20 45 45 50 52 4F 4D 00 45 73 70 65 72     ndo EEPROM.Esper
+0417: 65 20 6C 61 20 72 65 73 70 75 65 73 74 61 20 64     e la respuesta d
+0427: 65 20 41 72 64 75 69 6E 6F 00 43 41 4D 42 49 4F     e Arduino.CAMBIO
+0437: 53 20 47 55 41 52 44 41 44 4F 53 00 43 41 52 42     S GUARDADOS.CARB
+0447: 4F 4E 20 52 45 53 54 41 42 4C 45 43 49 44 4F 00     ON RESTABLECIDO.
+0457: 46 49 4C 54 52 4F 20 52 45 53 54 41 42 4C 45 43     FILTRO RESTABLEC
+0467: 49 44 4F 00 6D 69 63 72 6F 53 44 20 76 65 72 69     IDO.microSD veri
+0477: 66 69 63 61 64 61 00 52 45 49 4E 49 43 49 41 52     ficada.REINICIAR
+0487: 00 45 45 50 52 4F 4D 20 76 65 72 69 66 69 63 61     .EEPROM verifica
+0497: 64 61 20 63 6F 72 72 65 63 74 61 6D 65 6E 74 65     da correctamente
+04A7: 00 43 4F 4E 54 49 4E 55 41 52 00 4E 4F 20 53 45     .CONTINUAR.NO SE
+04B7: 20 50 55 44 4F 20 47 55 41 52 44 41 52 00 4E 4F      PUDO GUARDAR.NO
+04C7: 20 53 45 20 50 55 44 4F 20 52 45 53 54 41 42 4C      SE PUDO RESTABL
+04D7: 45 43 45 52 00 45 73 70 65 72 65 3A 20 73 61 6C     ECER.Espere: sal
+04E7: 69 64 61 20 6F 20 67 75 61 72 64 61 64 6F 20 61     ida o guardado a
+04F7: 63 74 69 76 6F 00 52 45 56 49 53 41 52 00 52 65     ctivo.REVISAR.Re
+0507: 76 69 73 65 20 6C 6F 73 20 76 61 6C 6F 72 65 73     vise los valores
+0517: 20 79 20 72 65 69 6E 74 65 6E 74 65 00 43 41 4D      y reintente.CAM
+0527: 42 49 4F 20 44 45 53 44 45 20 4C 41 20 45 53 54     BIO DESDE LA EST
+0537: 41 43 49 4F 4E 00 53 65 20 68 61 6E 20 61 63 74     ACION.Se han act
+0547: 75 61 6C 69 7A 61 64 6F 20 6C 6F 73 20 76 61 6C     ualizado los val
+0557: 6F 72 65 73 00 52 65 76 69 73 65 20 61 6E 74 65     ores.Revise ante
+0567: 73 20 64 65 20 76 6F 6C 76 65 72 20 61 20 67 75     s de volver a gu
+0577: 61 72 64 61 72 00 53 49 4E 20 43 4F 4E 46 49 52     ardar.SIN CONFIR
+0587: 4D 41 43 49 4F 4E 00 45 6C 20 67 75 61 72 64 61     MACION.El guarda
+0597: 64 6F 20 70 6F 64 72 69 61 20 68 61 62 65 72 73     do podria habers
+05A7: 65 20 61 70 6C 69 63 61 64 6F 00 56 75 65 6C 76     e aplicado.Vuelv
+05B7: 61 20 61 20 65 6E 74 72 61 72 20 70 61 72 61 20     a a entrar para 
+05C7: 63 6F 6D 70 72 6F 62 61 72 6C 6F 00 56 4F 4C 56     comprobarlo.VOLV
+05D7: 45 52 00 47 75 61 72 64 61 6E 64 6F 20 45 45 50     ER.Guardando EEP
+05E7: 52 4F 4D 2E 2E 2E 00 47 75 61 72 64 61 64 6F 20     ROM....Guardado 
+05F7: 79 20 76 65 72 69 66 69 63 61 64 6F 00 43 61 6D     y verificado.Cam
+0607: 62 69 6F 20 64 65 73 64 65 20 45 4D 55 2E 20 52     bio desde EMU. R
+0617: 65 76 69 73 65 20 6C 6F 73 20 76 61 6C 6F 72 65     evise los valore
+0627: 73 2E 00 53 69 6E 20 72 65 73 70 75 65 73 74 61     s..Sin respuesta
+0637: 2E 20 56 75 65 6C 76 61 20 61 20 65 6E 74 72 61     . Vuelva a entra
+0647: 72 2E 00 45 72 72 6F 72 20 61 6C 20 67 75 61 72     r..Error al guar
+0657: 64 61 72 2E 20 50 75 65 64 65 20 72 65 69 6E 74     dar. Puede reint
+0667: 65 6E 74 61 72 2E 00 53 65 6C 65 63 63 69 6F 6E     entar..Seleccion
+0677: 65 20 50 65 72 73 6F 6E 61 6C 69 7A 61 64 6F 20     e Personalizado 
+0687: 70 61 72 61 20 65 64 69 74 61 72 2E 00 50 75 6C     para editar..Pul
+0697: 73 65 20 56 6F 6C 76 65 72 20 79 20 67 75 61 72     se Volver y guar
+06A7: 64 65 20 6C 6F 73 20 63 61 6D 62 69 6F 73 2E 00     de los cambios..
+06B7: 43 61 6D 62 69 6F 73 20 70 65 6E 64 69 65 6E 74     Cambios pendient
+06C7: 65 73 20 64 65 20 67 75 61 72 64 61 72 00 52 65     es de guardar.Re
+06D7: 69 6E 69 63 69 65 20 41 72 64 75 69 6E 6F 20 79     inicie Arduino y
+06E7: 20 65 73 74 61 63 69 6F 6E 3A 20 69 64 65 6E 74      estacion: ident
+06F7: 69 64 61 64 00 43 61 6C 69 62 72 65 20 63 6F 6E     idad.Calibre con
+0707: 20 6D 61 6E 6F 6D 65 74 72 6F 3B 20 76 61 6C 6F      manometro; valo
+0717: 72 65 73 20 65 6E 20 6D 56 00 53 69 6E 20 73 65     res en mV.Sin se
+0727: 6E 73 6F 72 3A 20 65 73 74 69 6D 61 63 69 6F 6E     nsor: estimacion
+0737: 20 70 6F 72 20 68 6F 72 61 73 20 64 65 20 75 73      por horas de us
+0747: 6F 00 53 65 6C 65 63 63 69 6F 6E 65 20 75 6E 61     o.Seleccione una
+0757: 20 74 61 72 6A 65 74 61 3B 20 75 73 65 20 6C 61      tarjeta; use la
+0767: 73 20 66 6C 65 63 68 61 73 00 47 55 41 52 44 41     s flechas.GUARDA
+0777: 4E 44 4F 00 43 4F 4E 54 41 44 4F 52 45 53 00 53     NDO.CONTADORES.S
+0787: 45 4E 53 4F 52 20 44 45 20 56 41 43 49 4F 00 46     ENSOR DE VACIO.F
+0797: 49 4C 54 52 4F 53 00 45 58 54 52 41 43 54 4F 52     ILTROS.EXTRACTOR
+07A7: 00 52 45 53 54 41 42 4C 45 43 45 52 20 43 41 52     .RESTABLECER CAR
+07B7: 42 4F 4E 00 46 49 4C 54 52 4F 20 4E 55 45 56 4F     BON.FILTRO NUEVO
+07C7: 00 46 6F 6E 64 6F 20 64 65 20 65 73 63 61 6C 61     .Fondo de escala
+07D7: 00 43 65 72 6F 20 28 61 74 6D 6F 73 66 65 72 61     .Cero (atmosfera
+07E7: 29 00 54 65 6E 73 69 6F 6E 20 61 20 66 6F 6E 64     ).Tension a fond
+07F7: 6F 00 52 65 66 65 72 65 6E 63 69 61 20 41 44 43     o.Referencia ADC
+0807: 00 56 65 6E 74 69 6C 61 64 6F 72 65 73 00 45 73     .Ventiladores.Es
+0817: 63 61 6C 61 20 52 50 4D 20 31 00 45 73 63 61 6C     cala RPM 1.Escal
+0827: 61 20 52 50 4D 20 32 00 46 72 65 63 75 65 6E 63     a RPM 2.Frecuenc
+0837: 69 61 20 50 57 4D 00 50 65 72 64 69 64 61 20 64     ia PWM.Perdida d
+0847: 65 20 67 61 74 69 6C 6C 6F 00 54 69 70 6F 20 64     e gatillo.Tipo d
+0857: 65 20 73 75 63 63 69 6F 6E 00 50 6F 74 65 6E 63     e succion.Potenc
+0867: 69 61 20 62 6F 6D 62 61 00 50 72 6F 67 72 61 6D     ia bomba.Program
+0877: 61 00 46 6C 75 6A 6F 20 70 65 72 73 6F 6E 61 6C     a.Flujo personal
+0887: 69 7A 61 64 6F 00 52 65 74 72 61 73 6F 20 65 6E     izado.Retraso en
+0897: 20 74 72 61 62 61 6A 6F 00 45 73 63 61 6C 61 20      trabajo.Escala 
+08A7: 52 50 4D 00 43 61 72 62 6F 6E 20 72 65 73 74 61     RPM.Carbon resta
+08B7: 6E 74 65 20 28 65 73 74 2E 29 00 53 61 74 75 72     nte (est.).Satur
+08C7: 61 63 69 6F 6E 20 28 65 73 74 2E 29 00 56 69 64     acion (est.).Vid
+08D7: 61 20 6E 6F 6D 69 6E 61 6C 20 63 61 72 62 6F 6E     a nominal carbon
+08E7: 00 56 69 64 61 20 6E 6F 6D 69 6E 61 6C 20 66 69     .Vida nominal fi
+08F7: 6C 74 72 6F 00 20 6B 50 61 00 44 65 73 61 63 74     ltro. kPa.Desact
+0907: 69 76 61 64 6F 00 20 6B 48 7A 00 4E 6F 20 61 70     ivado. kHz.No ap
+0917: 6C 69 63 61 62 6C 65 00 20 25 00 4D 56 45 20 6E     licable. %.MVE n
+0927: 65 75 6D 61 74 69 63 6F 00 4D 53 45 20 65 6C 65     eumatico.MSE ele
+0937: 63 74 72 69 63 6F 00 50 72 65 73 65 74 00 53 69     ctrico.Preset.Si
+0947: 6E 20 64 65 66 69 6E 69 72 00 20 68 00 50 72 75     n definir. h.Pru
+0957: 65 62 61 3A 00 53 65 6E 73 6F 72 20 76 61 63 69     eba:.Sensor vaci
+0967: 6F 00 50 65 72 64 69 64 61 20 67 61 74 69 6C 6C     o.Perdida gatill
+0977: 6F 00 46 69 6C 74 72 6F 20 6F 62 73 74 72 75 69     o.Filtro obstrui
+0987: 64 6F 00 50 6F 73 69 62 6C 65 20 66 75 67 61 00     do.Posible fuga.
+0997: 52 65 76 69 73 61 72 20 66 69 6C 74 72 6F 00 45     Revisar filtro.E
+09A7: 72 72 6F 72 20 46 41 45 00 43 61 72 62 6F 6E 20     rror FAE.Carbon 
+09B7: 79 20 66 69 6C 74 72 6F 00 43 61 72 62 6F 6E 20     y filtro.Carbon 
+09C7: 61 67 6F 74 61 64 6F 00 53 61 74 75 72 61 63 69     agotado.Saturaci
+09D7: 6F 6E 20 61 6C 74 61 00 43 61 72 62 6F 6E 20 62     on alta.Carbon b
+09E7: 61 6A 6F 00 46 61 6E 3A 00 43 61 72 62 6F 6E 3A     ajo.Fan:.Carbon:
+09F7: 00 53 61 74 75 72 61 3A 00 41 4A 55 53 54 45 53     .Satura:.AJUSTES
+0A07: 20 4D 53 45 20 2F 20 4D 56 45 00 43 6F 6E 74 72      MSE / MVE.Contr
+0A17: 6F 6C 20 64 65 20 73 75 63 63 69 6F 6E 00 41 4A     ol de succion.AJ
+0A27: 55 53 54 45 53 20 46 41 45 00 50 72 6F 67 72 61     USTES FAE.Progra
+0A37: 6D 61 20 79 20 74 69 65 6D 70 6F 73 20 64 65 20     ma y tiempos de 
+0A47: 65 78 74 72 61 63 63 69 6F 6E 00 46 49 4C 54 52     extraccion.FILTR
+0A57: 4F 53 20 46 41 45 00 43 6F 6E 74 61 64 6F 72 65     OS FAE.Contadore
+0A67: 73 20 79 20 76 69 64 61 20 6E 6F 6D 69 6E 61 6C     s y vida nominal
+0A77: 00 45 73 63 61 6C 61 20 52 50 4D 20 79 20 66 72     .Escala RPM y fr
+0A87: 65 63 75 65 6E 63 69 61 20 50 57 4D 00 45 73 63     ecuencia PWM.Esc
+0A97: 61 6C 61 20 79 20 63 61 6C 69 62 72 61 63 69 6F     ala y calibracio
+0AA7: 6E 20 65 6E 20 45 45 50 52 4F 4D 00 41 4A 55 53     n en EEPROM.AJUS
+0AB7: 54 45 53 00 4D 6F 75 6E 74 69 6E 67 2E 2E 2E 0A     TES.Mounting....
+0AC7: 00 53 44 20 6E 6F 20 6D 6F 6E 74 61 64 61 00 4A     .SD no montada.J
+0AD7: 42 43 2E 64 61 74 00 4A 42 43 2E 67 63 69 00        BC.dat.JBC.gci.
 
 [__MAXPROG]
 32750
@@ -1287,7 +1292,7 @@ SettingsSend.packet                  607  word[36]  (member of SettingsSend)  (u
 [PROGRAM]
 main
 [CODESIZE]
-32121
+32119
 [MEMSIZE]
 711
 [ARGCOUNT]
@@ -1302,9 +1307,9 @@ NO
 128
 
 [PROJECT]
-C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L054_Verde_Bus\Proyecto_Workshop\JBC.4Dg
+C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L055_Presentacion\Proyecto_Workshop\LCD.4Dg
 C:\Program Files (x86)\4D Labs\4D Workshop 4 IDE\INCLUDE\Gen4-uLCD-35DCT-CLB.fnc
 C:\Program Files (x86)\4D Labs\4D Workshop 4 IDE\INCLUDE\Diablo16_Functions.fnc
 C:\Program Files (x86)\4D Labs\4D Workshop 4 IDE\INCLUDE\4DGL_16bitColours.fnc
 C:\Program Files (x86)\4D Labs\4D Workshop 4 IDE\INCLUDE\VisualConst.inc
-C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L054_Verde_Bus\Proyecto_Workshop\JBC.4DWork\JBCConst.inc
+C:\Users\Home\Documents\Codex\2026-11-11\h\outputs\LCD_L055_Presentacion\Proyecto_Workshop\LCD.4DWork\LCDConst.inc
