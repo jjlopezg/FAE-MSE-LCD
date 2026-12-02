@@ -8,12 +8,12 @@
  * antes de utilizarlo y asume los riesgos de su uso.
  * Se conservan las licencias y atribuciones del codigo original.
  *
- * JBC MSE + FAE - Mega 2560 - version limpia y comentada (17/11/2026).
+ * EMU MSE + FAE - Mega 2560 - version limpia y comentada (17/11/2026).
  * Base: Prueba_Identidad_FAE. FAE solo trabajo, sin pulsadores de prueba.
  *
  * Conexion                  Pines / funcion
  * Consola USB               Serial, 115200 baudios.
- * Bus JBC                   Serial1, D18 TX / D19 RX, 250000 baudios, 8E1.
+ * Bus EMU                   Serial1, D18 TX / D19 RX, 250000 baudios, 8E1.
  * LCD Diablo16 / gen4-IB     Serial3, D14 TX / D15 RX; RESET D3 reservado (sin pulso al arrancar).
  * Bomba MSE                 D7 OC4B PWM, MOSFET 55NF06L, salida activa HIGH.
  * Sensor vacio              A0: OUT; alimentacion 5V y masa comun.
@@ -46,7 +46,7 @@ static ConsoleEvents console_events;
 static TriggerTrace trigger_trace;
 
 // Revision del emulador: independiente de las identidades del protocolo JBC.
-#define EMULATOR_VERSION "R021"
+#define EMULATOR_VERSION "R022"
 #include "FirmwareInfo.h"
 #include <string.h>
 #include <stddef.h>
@@ -3293,7 +3293,7 @@ static void console_events_task() {
 // F() conserva los literales en flash; no reserva buffers RAM para los textos.
 static void console_boot_header() {
   Serial.println(F("\r\n============================================================"));
-  Serial.println(F("[BOOT] JBC MSE + FAE | Arduino Mega 2560"));
+  Serial.println(F("[BOOT] EMU MSE + FAE | Arduino Mega 2560"));
   Serial.println(F("[VERSION] Arduino " EMULATOR_VERSION));
   Serial.println(F("\r\n--- AUTOR / BUILD ---"));
   Serial.println(F("[BASE] Codigo original: by IceCube20"));
@@ -3304,13 +3304,13 @@ static void console_boot_header() {
 
   Serial.println(F("\r\n--- COMUNICACION ---"));
   Serial.println(F("[USB] Consola: 115200 baudios"));
-  Serial.println(F("[JBC] UART1 TX D18 / RX D19 | 250000 8E1 | RX 255 bytes"));
+  Serial.println(F("[EMU] UART1 TX D18 / RX D19 | 250000 8E1 | RX 255 bytes"));
   Serial.print(F("[ADDR] MSE=0x")); Serial.print(ADDR_MSE, HEX);
   Serial.print(F(" | FAE=0x")); Serial.println(fae.addr, HEX);
   Serial.println(F("[ADDR] Par inicial; pendiente de confirmar con la estacion"));
   Serial.println(F("[LCD] Serial3 TX D14 / RX D15 | 115200 8N1 | RES D3 sin pulso"));
   Serial.print(F("[LCD] Espera inicial: ")); Serial.print(LCD_STARTUP_WAIT_MS);
-  Serial.println(F(" ms; el bucle atiende JBC durante la espera"));
+  Serial.println(F(" ms; el bucle atiende EMU durante la espera"));
 
   Serial.println(F("\r\n--- CONFIGURACION ---"));
   Serial.print(g_suction_mode==SUCTION_MVE?F("[MVE local] Electrovalvula NC D"):F("[MSE] Bomba D")); Serial.print(RELAY_PIN);
@@ -3337,7 +3337,7 @@ static void console_boot_header() {
   Serial.print(F("[EEPROM] Ajustes v")); Serial.print(CFG_VERSION);
   Serial.println(F(" | filtros y contadores persistentes"));
 
-  Serial.println(F("\r\n--- IDENTIDADES JBC ---"));
+  Serial.println(F("\r\n--- IDENTIDADES EMU ---"));
   Serial.print(F("[FW-MSE] "));
   const char *suctionIdentity=g_suction_identity_mode==SUCTION_MVE?MVE_FW_STR:MSE_FW_STR;
   for(uint8_t i=0;i<MSE_FW_LEN;++i) Serial.write(pgm_read_byte(&suctionIdentity[i]));

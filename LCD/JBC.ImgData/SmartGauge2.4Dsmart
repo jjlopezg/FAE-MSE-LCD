@@ -18,7 +18,7 @@ ScaleUnlockXY=1
 
 [Indicator1]
 Enabled=1
-Location=0
+Location=1
 MinDegree=0
 MaxDegree=0
 RotateX=0

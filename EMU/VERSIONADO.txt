@@ -1,0 +1,7 @@
+Arduino R022 / LCD R053 | 03.12.2026
+Fecha comun firmware: 01.12.2026.
+Cabecera EMU; atribucion IceCube20/UpPic y aviso experimental conservados.
+Presentacion LCD: Module Emulator, MSE + FAE y by UpPic; sin JBC ni EMU.
+Protocolo e identidades MS/MV/FAE y EEPROMv12 intactos.
+Compilaciones AVR y 4DGL correctas; sin carga hardware.
+Entregas anteriores conservadas en el historial Git.

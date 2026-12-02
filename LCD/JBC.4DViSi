@@ -278,10 +278,10 @@ SmartKnob
     Name                         SmartKnob1
     Alias                        SmartKnob1
     Config                       SmartKnob1
-    Left                         364
+    Left                         356
     MaxAngle                     0
     MinAngle                     0
-    Top                          32
+    Top                          28
     OnChanged                    ''
     OnChanging                   ''
 end
@@ -481,8 +481,8 @@ SmartGauge
     Name                         SmartGauge2
     Alias                        SmartGauge2
     Config                       SmartGauge2
-    Left                         364
-    Top                          32
+    Left                         356
+    Top                          28
     OnChanged                    ''
 end
 SmartGauge
@@ -531,7 +531,7 @@ StaticText
     Alias                        name
     Alignment                    Left
     AutoSize                     Yes
-    Caption                      'Module Emulator JBC'
+    Caption                      'Module Emulator'
     Color                        BLACK
     Font.Color                   clBlue
     Font.Effects                 []

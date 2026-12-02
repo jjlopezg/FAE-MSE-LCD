@@ -1,8 +1,8 @@
 #platform "Gen4-uLCD-35DCT-CLB"
-// Revision LCD: R052. Ver VERSIONADO.txt antes de preparar otra entrega.
-// JBC MSE + FAE - LCD Diablo16 / gen4-uLCD-35DCT-CLB.
+// Revision LCD: R053. Ver VERSIONADO.txt antes de preparar otra entrega.
+// EMU MSE + FAE - LCD Diablo16 / gen4-uLCD-35DCT-CLB.
 // Base probada: MSE_Tiempo_Gatillo (18/11/2026). Limpieza sin redisenar la interfaz.
-// Companero Arduino: JBC_MSE_Gatillo; UART del LCD COM0, 115200 baudios.
+// Companero Arduino: EMU; UART del LCD COM0, 115200 baudios.
 // El remapeo Mega D14/D15 y RES D3 pertenece al firmware/cableado Arduino.
 //
 // Mantener el nombre del proyecto, los includes y los recursos DAT/GCI de Workshop.
@@ -1315,7 +1315,7 @@ func SettingsDraw()
         else if (settingsNotice == 1)
             print("Guardado y verificado");
         else if (settingsNotice == 2)
-            print("Cambio desde JBC. Revise los valores.");
+            print("Cambio desde EMU. Revise los valores.");
         else if (settingsNotice == 3)
             print("Sin respuesta. Vuelva a entrar.");
         else if (settingsNotice == 4)
@@ -2094,7 +2094,7 @@ func Formhome()
 
     img_Show(hndl,ilogo) ;
 
-    img_Show(hndl,iname) ;
+    LogoNameDraw();
 
     // Firma conservada; sin revision en la presentacion.
     LogoVersionDraw();
@@ -2787,7 +2787,7 @@ func InformationDraw()
     gfx_BGcolour(M_BG);gfx_Cls();
     MenuThemeHeader("INFORMACION","Versiones y fecha de firmware","");
     MenuCard(51,"LCD:");
-    MenuText(250,60,M_ACCENT,M_CARD);print("R052");
+    MenuText(250,60,M_ACCENT,M_CARD);print("R053");
     MenuCard(86,"Arduino:");
     MenuText(250,95,M_ACCENT,M_CARD);
     if (sys_GetTimer(TIMER7) > 0)
@@ -2967,3 +2967,18 @@ func PumpIconDraw(var force)
     endif
 endfunc
 
+
+// Presentation has no brand reference; project resource names stay compatible.
+func LogoNameDraw()
+    var px,py,width,height,x;
+    px := img_GetWord(hndl,iname,IMAGE_XPOS);
+    py := img_GetWord(hndl,iname,IMAGE_YPOS);
+    width := img_GetWord(hndl,iname,IMAGE_WIDTH);
+    height := img_GetWord(hndl,iname,IMAGE_HEIGHT);
+    gfx_RectangleFilled(px,py,px+width-1,py+height-1,WHITE);
+    SettingsText(0,0,BLUE,WHITE);
+    txt_Set(FONT_ID,FONT_3);
+    x := px+(width-strwidth("Module Emulator"))/2;
+    gfx_MoveTo(x,py);print("Module Emulator");
+    SettingsText(0,0,BLACK,WHITE);
+endfunc

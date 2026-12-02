@@ -1,0 +1,20 @@
+AVR GCC 7.3.0 / Arduino AVR core 1.8.8 / ATmega2560 16MHz
+Compilacion directa sin autogeneracion de prototipos. Sin carga en hardware.
+C:\Users\Home\Documents\Codex\2026-11-11\h\work\avr_r022_emu\EMU.elf  :
+section                      size      addr
+.data                        1388   8389120
+.text                       55980         0
+.bss                         4150   8390508
+.comment                       17         0
+.note.gnu.avr.deviceinfo       64         0
+.debug_aranges               1512         0
+.debug_info                 74623         0
+.debug_abbrev                5899         0
+.debug_line                 25646         0
+.debug_frame                 4844         0
+.debug_str                  13632         0
+.debug_loc                  40996         0
+.debug_ranges                5680         0
+Total                      234431
+
+

@@ -1,5 +1,0 @@
-Arduino R021 | 03.12.2026
-Fecha firmware: 01.12.2026 | LCD R052 sin cambios.
-Cabecera experimental y atribucion del codigo original: by IceCube20.
-Adaptaciones: UpPic. Control, EEPROMv12, pines e identidades JBC sin cambios.
-Compilacion AVR correcta. Sin carga hardware. Historial previo conservado en Git.

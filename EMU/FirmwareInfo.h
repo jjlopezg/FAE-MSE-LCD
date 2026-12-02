@@ -2,7 +2,7 @@
 #include <stdint.h>
 // Metadata del emulador; NO son las identidades del protocolo JBC.
 namespace FirmwareInfo {
-enum { Revision=21, Day=1, Month=12, Year=2026 };
+enum { Revision=22, Day=1, Month=12, Year=2026 };
 inline void encode(uint8_t* p) {
   for(uint8_t i=0;i<16;++i)p[i]=0;
   p[0]=0xAA;p[1]=0x64;p[2]=1;p[3]=Revision;p[4]=Day;p[5]=Month;
