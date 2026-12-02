@@ -5,3 +5,5 @@ Presentacion LCD: Module Emulator, MSE + FAE y by UpPic; sin JBC ni EMU.
 Protocolo e identidades MS/MV/FAE y EEPROMv12 intactos.
 Compilaciones AVR y 4DGL correctas; sin carga hardware.
 Entregas anteriores conservadas en el historial Git.
+
+LCD R053 se renombra L053 por peticion del usuario; siguientes Arduino R023 / LCD L054.
