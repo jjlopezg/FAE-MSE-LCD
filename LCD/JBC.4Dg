@@ -1,5 +1,5 @@
 #platform "Gen4-uLCD-35DCT-CLB"
-// Revision LCD: L053. Ver VERSIONADO.txt antes de preparar otra entrega.
+// Revision LCD: L054. Ver VERSIONADO.txt antes de preparar otra entrega.
 // EMU MSE + FAE - LCD Diablo16 / gen4-uLCD-35DCT-CLB.
 // Base probada: MSE_Tiempo_Gatillo (18/11/2026). Limpieza sin redisenar la interfaz.
 // Companero Arduino: EMU; UART del LCD COM0, 115200 baudios.
@@ -2169,7 +2169,7 @@ endfunc
 
 // Direcciones del bus en hexadecimal; no dependen del texto del recurso.
 func MainAddressDraw(var address)
-    txt_Set(TEXT_COLOUR,GREEN);
+    txt_Set(TEXT_COLOUR,LIME);
     print("0x1");
     address := address & 15;
     if (address < 10)
@@ -2787,7 +2787,7 @@ func InformationDraw()
     gfx_BGcolour(M_BG);gfx_Cls();
     MenuThemeHeader("INFORMACION","Versiones y fecha de firmware","");
     MenuCard(51,"LCD:");
-    MenuText(250,60,M_ACCENT,M_CARD);print("L053");
+    MenuText(250,60,M_ACCENT,M_CARD);print("L054");
     MenuCard(86,"Arduino:");
     MenuText(250,95,M_ACCENT,M_CARD);
     if (sys_GetTimer(TIMER7) > 0)
