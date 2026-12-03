@@ -1,7 +1,0 @@
-
-
-03/12/2026 | LCD L054 / Arduino R022 sin cambios | outputs/LCD_L054_Verde_Bus.zip
-- MainAddressDraw usa LIME0x07E0 como HighlightColor de los digitos del proyecto, en lugar de GREEN0x0400. Aplica MSE/MVE y FAE; etiquetas y alertas rojas intactas. Solo linea color y revisionL053->L054 cambian;fuente normalizada identica.
-- Compilador4DGL0errores/0warnings/0notices. RecursosDAT/GCI/layout/Arduino/identidades/EEPROM sin cambios. Cargar soloBINL054FLASH. Copia localF y GitHub actualizadas;no carga hardware. Siguientes ArduinoR023/LCDL055.
-
-03/12/2026: Arduino R023 prueba reconectar 5..60 (silencio succion, identidad+OFF antes de habilitar); LCD L055 Modulo Emulador / FAE-MSE-MVE mismo estilo. Proyecto LCD.4Dg/LCD.dat/LCD.gci segun renombre usuario. Compilado y probado en adaptador, no cargado en hardware. Siguientes R024/L056.
