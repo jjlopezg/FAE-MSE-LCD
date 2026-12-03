@@ -44,9 +44,11 @@ static ConsoleEvents console_events;
 #include "TriggerTrace.h"
 #include "VacuumConfig.h"
 static TriggerTrace trigger_trace;
+#include "SuctionPacketTrace.h"
+static SuctionPacketTrace suction_packets;
 
 // Revision del emulador: independiente de las identidades del protocolo JBC.
-#define EMULATOR_VERSION "R023"
+#define EMULATOR_VERSION "R024"
 #include "FirmwareInfo.h"
 #include <string.h>
 #include <stddef.h>
@@ -1743,6 +1745,7 @@ static inline void rx_reset() {
 // Valida longitud/BCC de un cuerpo recibido y entrega solo las tramas aceptadas.
 static void rx_accept_byte(uint8_t by) {
   if (g_pay_len >= sizeof(g_pay)) {
+    suction_packets.record(millis(),g_pay,g_pay_len,SuctionPacketTrace::PK_OVERFLOW,ADDR_MSE,module_reconnect.phase,g_trg_state);
     rx_reset();
     return;
   }
@@ -1752,6 +1755,7 @@ static void rx_accept_byte(uint8_t by) {
     g_data_len = g_pay[4];
 
     if (g_data_len > sizeof(g_pay) - 6) {
+      suction_packets.record(millis(),g_pay,g_pay_len,SuctionPacketTrace::PK_LENGTH,ADDR_MSE,module_reconnect.phase,g_trg_state);
 #if DBG_SHOW_ERR
       Serial.println(F("[ERR] LEN fuera de rango"));
 #endif
@@ -1771,8 +1775,10 @@ static void rx_accept_byte(uint8_t by) {
   const uint8_t seed1 = seed0 ^ 0x01;
 
   if (received == seed0 || received == seed1) {
+    suction_packets.record(millis(),g_pay,n,SuctionPacketTrace::PK_OK,ADDR_MSE,module_reconnect.phase,g_trg_state);
     handle_frame(g_pay, n);
   } else {
+    suction_packets.record(millis(),g_pay,n,SuctionPacketTrace::PK_BCC,ADDR_MSE,module_reconnect.phase,g_trg_state);
     bcc_alert_route(g_pay[1]);
     ++alert_bcc_count;
     ++console_bcc_total;
@@ -1892,11 +1898,11 @@ static void poll_rx_p02() {
         if (by == DLE) {
           rx_accept_byte(DLE);
         } else if (by == STX) {
-
+          suction_packets.record(millis(),g_pay,g_pay_len,SuctionPacketTrace::PK_RESTART,ADDR_MSE,module_reconnect.phase,g_trg_state);
           rx_reset();
           g_rx_state = RX_IN_FRAME;
         } else {
-
+          suction_packets.record(millis(),g_pay,g_pay_len,SuctionPacketTrace::PK_ESCAPE,ADDR_MSE,module_reconnect.phase,g_trg_state);
           rx_reset();
         }
       }
@@ -1943,7 +1949,9 @@ static void handle_frame(const uint8_t *f, uint8_t n) {
 
   // Solo se asigna un destino nuevo mediante HS explicito y validado.
   // Firmware/consultas normales pueden confirmar slots conocidos, nunca crear otros.
-  if (n < 5 || n != (uint8_t)(5 + len_field)) return;
+  if (n < 5 || n != (uint8_t)(5 + len_field)) {
+    suction_packets.record(millis(),f,n,SuctionPacketTrace::PK_SHAPE,ADDR_MSE,module_reconnect.phase,g_trg_state);return;
+  }
   // Silence only the suction role. Preserve known FAE traffic and global BASE.
   if(module_reconnect.silent() && dst!=fae.addr) {
     ModuleReconnect::count(module_reconnect.ignored);return;
@@ -3225,6 +3233,8 @@ struct TriggerCaptureMeta {
 static TriggerCaptureMeta trigger_capture;
 static void trigger_capture_start(uint32_t now) {
   if(!trigger_trace.begin(now)) return; // Preserva el primer fallo pendiente.
+  if(g_pay_len)suction_packets.record(now,g_pay,g_pay_len,SuctionPacketTrace::PK_PENDING,ADDR_MSE,module_reconnect.phase,g_trg_state);
+  suction_packets.begin(now,trigger_trace.id);
   trigger_capture.on=trigger_on_count;trigger_capture.off=trigger_off_count;
   trigger_capture.other=trigger_other_count;
   trigger_capture.lastOn=trigger_trace.lastOn;trigger_capture.lastOff=trigger_trace.lastOff;
@@ -3302,6 +3312,34 @@ static void trigger_capture_task() {
     trigger_trace.active=false;
   }
   ++trigger_trace.line;
+}
+
+// Emit after the matching TRG block. No console writes in RX or ISR hooks.
+static void suction_packet_report_task() {
+  suction_packets.tick(millis());
+  if(!suction_packets.active || suction_packets.collecting || trigger_trace.active ||
+     ui_busy() || JbcUart.available())return;
+  const unsigned long id=(unsigned long)suction_packets.id;
+  const uint8_t line=suction_packets.line;
+  int n;
+  if(line==0)
+    n=snprintf_P(ui_text,sizeof(ui_text),PSTR("[PKT#%lu] PRE=%u POST=%u ventana=1000ms datos=4bytes max; no RAW\r\n"),
+      id,suction_packets.pre,suction_packets.used-suction_packets.pre);
+  else if(line==1)
+    n=snprintf_P(ui_text,sizeof(ui_text),PSTR("[PKT#%lu] r:0=OK 1=BCC 2=LEN 3=STX 4=ESC 5=OVF 6=FORMA 7=CAD 8=PARCIAL\r\n"),id);
+  else if(line<2+suction_packets.used) {
+    const uint8_t i=line-2;const SuctionPacketEntry &e=suction_packets.saved[i];
+    n=snprintf_P(ui_text,sizeof(ui_text),PSTR("[PKT#%lu][%s] t=%lu %02X>%02X fid=%02X ctrl=%02X len=%u n=%u r=%u gate=%u st=%u d=%02X %02X %02X %02X\r\n"),
+      id,i<suction_packets.pre?"PRE":"POST",(unsigned long)e.at,e.src,e.dst,e.fid,e.ctrl,e.len,e.n,e.reason,e.gate,e.state,
+      e.data[0],e.data[1],e.data[2],e.data[3]);
+  } else {
+    n=snprintf_P(ui_text,sizeof(ui_text),PSTR("[PKT#%lu] FIN omitidasNormal=%u importantes=%u fallosSinCaptura=%lu\r\n"),
+      id,suction_packets.droppedNormal,suction_packets.droppedImportant,(unsigned long)suction_packets.skipped);
+    suction_packets.active=false;
+  }
+  if(n>0 && n<(int)sizeof(ui_text)){ui_len=(uint8_t)n;ui_pos=0;}
+  else suction_packets.active=false;
+  ++suction_packets.line;
 }
 
 // Avisos por transicion: las perdidas de enlace no son timeouts del gatillo.
@@ -3531,6 +3569,7 @@ void loop() {
   trigger_diag_task();
   console_events_task();
   trigger_capture_task();
+  suction_packet_report_task();
   vacuum_diag_task();
   reconnect_report_task();
 
@@ -3547,6 +3586,7 @@ void loop() {
       Serial.println(F("[LINK] timeout -> BASE reset multipunto"));
 #endif
     }
+    suction_packets.record(millis(),g_pay,g_pay_len,SuctionPacketTrace::PK_STALE,ADDR_MSE,module_reconnect.phase,g_trg_state);
     g_base_state = BASE_IDLE;
     g_link_up = false;
 

@@ -1,9 +1,9 @@
 {
-  "arduino": "R023",
+  "arduino": "R024",
   "lcd": "L055",
   "fecha_firmware": "01.12.2026",
   "estado": "Candidata de prueba, sin carga hardware",
-  "siguiente_arduino": "R024",
+  "siguiente_arduino": "R025",
   "siguiente_lcd": "L056",
   "sha256": {
     "LCD.4Dg": "3ae52aa80cc36a64c04ab85b6aefe8211009670bc7b6519991e452085c49e722",

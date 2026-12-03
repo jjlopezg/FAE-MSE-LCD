@@ -1,27 +1,29 @@
 {
-  "arduino": "R023",
+  "arduino": "R024",
   "lcd": "L055",
   "fecha_firmware": "01.12.2026",
   "estado": "Candidata de prueba, sin carga hardware",
-  "siguiente_arduino": "R024",
+  "siguiente_arduino": "R025",
   "siguiente_lcd": "L056",
   "sha256": {
     "ConsoleEvents.h": "0234f8634be13332159794e31225630a54758b8810358e0ca2978546fb2851fb",
     "ConsoleLine.h": "b74f68f3083c0cf2dbe8977b9c51c2b51a203281b61bcf6bdd8311fec9f81963",
     "ConsoleUI.h": "0ad5fa6e86361e4b62e76f1df5aa90c217cbfaef16973b1512d74c69344a0dae",
-    "EMU.ino": "835fdeb0b5063254e5a842859d067dee7fbeb53e01e5cec70a59eea2c0a3c660",
+    "EMU.ino": "2d14af53c7a7eb389cd86d707b004fd34a0e80b2b3dd0c1186c3f5420714b5e3",
     "FaeIntake.h": "336c2bd5f6ac200bf5429e901ab625223b873a7edeeef2e43e360255d9e51c26",
-    "FirmwareInfo.h": "d8f5f364a7e2bb1398908da52e911b5a268f2cd6409e1855ffbdc8cdffef0e05",
+    "FirmwareInfo.h": "47c52c2a29ac759a73e9e4443b57a885b2db59fb2504e2bee026b913e427a109",
     "JbcAddresses.h": "157bd67e1831b1192b608e45a354e04efdc25c8c9e437ff09e7c65adcbccf307",
     "JbcUartDiag.cpp": "653fee1e315a17928bc12575928296de6ef89909e1fd9fe1a6e2d00d447a2eee",
     "JbcUartDiag.h": "541a8a4cf35d38ffc034403a8731db2bad13bea107e050413313e9e6c15685e3",
+    "LEEME_CAPTURA_OFF.txt": "45dae3502d8c861d0a22fb0e12ede8a124ff077779b86fb496dd067421f6e129",
     "LocalControl.h": "ab1414f17c90aaa3650afafb9d5627b7b685bdf878625d5f12e522358cdaa7e1",
     "ModuleReconnect.h": "d44c66e71319d907654df680058af2573c047343134fc5d18f550ef3e7991004",
     "PRUEBA_REDETECCION.txt": "b81e4f75cea80cf0da5b3af9d8957244fdc8dd210d025758f27d26911eada3a3",
+    "SuctionPacketTrace.h": "5fdf4cbbe765a7cdb9697d86a68c26d14b2ed369011c81ef9e61237f8c22e0c5",
     "TriggerTrace.h": "59e65d095cc59f9eb1c914932c37996e30cdbaee2207f0aa1f38ec220213329d",
     "UsageCounters.h": "9f73128e8f94c52656a46d64172224180f72129f6532b7ac1c314c3df1c893a5",
     "VacuumConfig.h": "2f6da9df2fb313388048be65cb9f23d769f410767e4cdf15733e15934dd42008",
     "VacuumSensor.h": "f76a32dec227ba992c804764a56004849665a7da6f14b798e241b18256b4439b",
-    "VERSIONADO.txt": "5d2b2653ad67a0eecfcb1f9fcb8b39aa4da77c85302dd54c284e6a94584dd525"
+    "VERSIONADO.txt": "94505d03f5f8541b16d693a844699173fa1d83d81c4734c7743bd9ee947be42f"
   }
 }

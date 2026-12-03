@@ -1,0 +1,46 @@
+ARDUINO R024 - CAPTURA DEL OFF AUSENTE
+
+Es una version de diagnostico: NO corrige aun el origen del watchdog.
+LCD L055 sin cambios. No modifica EEPROMv12, pines, identidades, purga,
+limite de perdida de gatillo ni prueba reconectar de R023.
+
+PRUEBA
+1. Cargar EMU/EMU.ino con todos sus headers o BINARIO/EMU.hex en Mega2560.
+2. Abrir consola USB a 115200 baudios, con fin de linea.
+3. Mantener Perdida de gatillo en 0.4 s, ya guardada para comparar.
+4. Reproducir pulsaciones y soltar hasta que aparezca el aviso.
+5. Dejar unos segundos para terminar el volcado y copiar el bloque [TRG#N]
+   completo hasta FIN y el bloque [PKT#N] completo hasta su FIN.
+   No hace falta enviar reconectar ni cambiar la configuracion para capturar.
+
+LECTURA
+- [TRG] conserva las series B1 aceptadas y los contadores UART/BCC anteriores.
+- [PKT] muestra hasta 8 muestras PRE y 12 POST del mismo watchdog.
+  POST dura 1000 ms. Cuatro plazas POST se reservan para B1 o rechazos.
+- t: millis; src>dst: direccion; fid y ctrl: hexadecimal.
+- len: longitud declarada; n: bytes disponibles sin BCC en tramas completas.
+- d: primeros cuatro bytes del contenido, hex. Los no disponibles son FF:
+  interpretarlos con len/n; no suponer que son bytes realmente recibidos.
+- ctrl=B1 con len>=1 y d=00 indica OFF; d=01 indica ON.
+  Se capturan B1 a otras direcciones para detectar un OFF mal dirigido.
+- r: 0=decodificada/BCC valido, 1=BCC erroneo, 2=LEN fuera de rango,
+  3=nuevo STX con trama parcial, 4=escape invalido, 5=buffer lleno,
+  6=forma incompatible, 7=reinicio por inactividad, 8=trama parcial al corte.
+  r=0 NO garantiza que el comando se aplicara: revisar destino/gate/st.
+- gate: fase de reconectar (0 normal,1 silencio,2 esperaID,3 esperaOFF,4 listo).
+- st: estado de gatillo (0 reposo,1 activo,2 reservado,3 purga).
+- FIN indica muestras omitidas normales/importantes y fallos sin captura.
+  Si se omitieron importantes, la ausencia de OFF en [PKT] no es concluyente.
+
+LIMITES
+No es un sniffer RAW ni una captura ilimitada. Se muestran cuatro bytes
+por muestra y solo una captura pendiente se conserva. Los rechazos pueden
+ser de otro destino o no tener cabecera completa: revisar src/dst/n.
+No se imprime desde nuevos hooks RX/ISR. La salida se difiere y usa la cola
+USB existente. No prueba por si sola lo que emitio fisicamente la estacion.
+
+VERIFICACION
+Compilacion Mega AVR correcta; flash61080 bytes, SRAM estatica6089 bytes.
+Diagnostico agrega499 bytes estaticos; pila real no medida.
+Prueba diferencial5000secuencias del parser y regresion reconectar pasan.
+No se ha cargado automaticamente ni probado en hardware.
