@@ -22,10 +22,3 @@ Basado en el cÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³digo original **by IceCu
 
 Software experimental, sin garantÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­as. Verificar montaje y funcionamiento antes de utilizarlo. No validado para uso crÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­tico. Se conservan las licencias y atribuciones del cÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³digo original.
 
-## Prueba de redetecciÃ³n
-
-Desde Arduino R023 se incluye el ensayo por consola `reconectar 10`. No aplica cambios automÃ¡ticos en caliente desde el menÃº ni confirma reconocimiento OEM. [Pasos y diagnÃ³stico](EMU/PRUEBA_REDETECCION.txt).
-
-## Diagnóstico del gatillo
-
-Arduino R024 añade una captura limitada de paquetes alrededor del watchdog. Mantiene el límite de seguridad y todavía no corrige el OFF ausente. [Instrucciones para recoger TRG y PKT](EMU/LEEME_CAPTURA_OFF.txt).
