@@ -1,8 +1,7 @@
 # EMU MSE + FAE con LCD
-<img width="960" height="640" alt="image" src="https://github.com/user-attachments/assets/7deba9d8-7c40-409b-a7a7-3d15e5c2ba7a" />
-
-
 Proyecto experimental para Arduino Mega 2560 y pantalla 4D Systems, con succión MSE, opción neumática MVE y extracción FAE.
+
+<img width="960" height="640" alt="image" src="https://github.com/user-attachments/assets/7deba9d8-7c40-409b-a7a7-3d15e5c2ba7a" />
 
 - **EMU:** firmware Arduino R024.
 - **LCD:** proyecto Workshop y firmware LCD L055.
